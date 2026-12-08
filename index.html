@@ -42,6 +42,18 @@
                 margin: 0 !important;
                 padding: 0 !important;
             }
+            .bulletin-page {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .bulletin-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
             .no-print {
                 display: none !important;
             }
@@ -709,6 +721,10 @@
                                 <option value="editorial">Klasik Editorial (Playfair + Inter)</option>
                                 <option value="modern">Moden Korporat (Inter Bersih)</option>
                                 <option value="classic">Akademik / Rasmi (Serif Penuh)</option>
+                                <option value="arial">Arial (Klasik Korporat)</option>
+                                <option value="calibri">Calibri (Dokumen Pejabat)</option>
+                                <option value="times">Times New Roman (Rasmi Tradisional)</option>
+                                <option value="aptos">Aptos (Moden Microsoft)</option>
                             </select>
                         </div>
 
@@ -854,13 +870,15 @@
 
             <!-- Kanvas Dokumen e-Buletin -->
             <div id="bulletin-preview-wrapper" class="flex justify-center overflow-x-auto py-2">
-                <article id="bulletin-printable" class="bg-white w-full max-w-4xl shadow-xl border border-slate-200 rounded-none sm:rounded-xl overflow-hidden transition-all duration-300" style="max-width: 896px; min-height: auto; background-color: rgb(255, 255, 255); position: relative;">
-                    <div class="py-16 px-8 text-center text-slate-400">
-                        <i class="fa-regular fa-newspaper text-4xl mb-3 text-slate-300"></i>
-                        <p class="text-base font-semibold text-slate-600">Tiada program dipilih untuk paparan e-Buletin</p>
-                        <p class="text-xs mt-1">Sila ke Tab 2 dan tandakan sekurang-kurangnya satu program.</p>
-                    </div>
-                </article>
+                <div id="bulletin-printable" class="w-full max-w-4xl flex flex-col gap-8 transition-all duration-300" style="max-width: 896px;">
+                    <article class="bulletin-page bg-white w-full shadow-xl border border-slate-200 rounded-none sm:rounded-xl overflow-hidden">
+                        <div class="py-16 px-8 text-center text-slate-400">
+                            <i class="fa-regular fa-newspaper text-4xl mb-3 text-slate-300"></i>
+                            <p class="text-base font-semibold text-slate-600">Tiada program dipilih untuk paparan e-Buletin</p>
+                            <p class="text-xs mt-1">Sila ke Tab 2 dan tandakan sekurang-kurangnya satu program.</p>
+                        </div>
+                    </article>
+                </div>
             </div>
 
         </section>
@@ -1836,11 +1854,11 @@
 
         function initBgDesignDragScroll(zone) {
             const zoneEl = document.getElementById(`bulletin-${zone}-zone`);
-            const overlayEl = document.getElementById(`bulletin-${zone}-overlay`);
+            const overlayEls = document.querySelectorAll(`.bulletin-${zone}-overlay`);
             const dragEnabled = document.getElementById(`cust-${zone}-drag-mode`)?.checked;
             const hasImage = zone === 'banner' ? Boolean(bulletinBannerBgDesignDataUrl) : Boolean(bulletinBodyBgDesignDataUrl);
 
-            if (!zoneEl || !overlayEl || !dragEnabled || !hasImage) return;
+            if (!zoneEl || overlayEls.length === 0 || !dragEnabled || !hasImage) return;
 
             // Tatalan tetikus (Wheel Scroll) untuk besarkan / kecilkan saiz design
             zoneEl.addEventListener('wheel', (e) => {
@@ -1856,7 +1874,9 @@
                 if (lbl) lbl.textContent = `${nextScale}%`;
                 if (sizeSelect && sizeSelect.value !== 'repeat') sizeSelect.value = 'custom';
 
-                overlayEl.style.backgroundSize = sizeSelect?.value === 'repeat' ? `${nextScale}% auto` : `${nextScale}% auto`;
+                overlayEls.forEach(ov => {
+                    ov.style.backgroundSize = `${nextScale}% auto`;
+                });
             }, { passive: false });
 
             // Seret (Mouse Drag / Touch Drag) untuk gerakkan posisi design
@@ -1885,7 +1905,9 @@
 
                 bgDesignTransform[zone].posX = newPosX;
                 bgDesignTransform[zone].posY = newPosY;
-                overlayEl.style.backgroundPosition = `${newPosX}% ${newPosY}%`;
+                overlayEls.forEach(ov => {
+                    ov.style.backgroundPosition = `${newPosX}% ${newPosY}%`;
+                });
 
                 const posSelect = document.getElementById(`cust-${zone}-bg-position`);
                 if (posSelect) posSelect.value = 'custom';
@@ -2149,17 +2171,17 @@
             const isCompactPortrait = orientation === 'portrait' && ['ig-post', 'ig-portrait', 'tiktok-story', 'fb-post', 'x-post'].includes(socialPreset);
 
             container.style.maxWidth = maxWidth;
-            container.style.minHeight = minHeight;
-            container.style.backgroundColor = paperBg;
             container.style.position = 'relative';
 
             if (validSelected.length === 0) {
                 container.innerHTML = `
-                    <div class="py-16 px-8 text-center text-slate-400">
-                        <i class="fa-regular fa-newspaper text-4xl mb-3 text-slate-300"></i>
-                        <p class="text-base font-semibold text-slate-600">Tiada program dipilih untuk paparan e-Buletin</p>
-                        <p class="text-xs mt-1">Sila ke Tab 2 dan tandakan sekurang-kurangnya satu program.</p>
-                    </div>
+                    <article style="min-height: ${minHeight}; background-color: ${paperBg};" class="bulletin-page bg-white w-full shadow-xl border border-slate-200 rounded-none sm:rounded-xl overflow-hidden">
+                        <div class="py-16 px-8 text-center text-slate-400">
+                            <i class="fa-regular fa-newspaper text-4xl mb-3 text-slate-300"></i>
+                            <p class="text-base font-semibold text-slate-600">Tiada program dipilih untuk paparan e-Buletin</p>
+                            <p class="text-xs mt-1">Sila ke Tab 2 dan tandakan sekurang-kurangnya satu program.</p>
+                        </div>
+                    </article>
                 `;
                 return;
             }
@@ -2167,12 +2189,35 @@
             // Gaya Fon
             let headingFontClass = 'font-serif';
             let bodyFontClass = 'font-sans';
+            let headingFontFamilyCSS = '';
+            let bodyFontFamilyCSS = '';
+
             if (fontStyle === 'modern') {
                 headingFontClass = 'font-sans';
                 bodyFontClass = 'font-sans';
             } else if (fontStyle === 'classic') {
                 headingFontClass = 'font-serif';
                 bodyFontClass = 'font-serif';
+            } else if (fontStyle === 'arial') {
+                headingFontClass = '';
+                bodyFontClass = '';
+                headingFontFamilyCSS = "font-family: Arial, Helvetica, sans-serif;";
+                bodyFontFamilyCSS = "font-family: Arial, Helvetica, sans-serif;";
+            } else if (fontStyle === 'calibri') {
+                headingFontClass = '';
+                bodyFontClass = '';
+                headingFontFamilyCSS = "font-family: Calibri, 'Segoe UI', Candara, Arial, sans-serif;";
+                bodyFontFamilyCSS = "font-family: Calibri, 'Segoe UI', Candara, Arial, sans-serif;";
+            } else if (fontStyle === 'times') {
+                headingFontClass = '';
+                bodyFontClass = '';
+                headingFontFamilyCSS = "font-family: 'Times New Roman', Times, Georgia, serif;";
+                bodyFontFamilyCSS = "font-family: 'Times New Roman', Times, Georgia, serif;";
+            } else if (fontStyle === 'aptos') {
+                headingFontClass = '';
+                bodyFontClass = '';
+                headingFontFamilyCSS = "font-family: Aptos, 'Segoe UI', Calibri, -apple-system, sans-serif;";
+                bodyFontFamilyCSS = "font-family: Aptos, 'Segoe UI', Calibri, -apple-system, sans-serif;";
             }
 
             // Saiz teks
@@ -2197,7 +2242,7 @@
                     ? `background-repeat: no-repeat; background-size: ${bannerScale}% auto;`
                     : `background-repeat: no-repeat; background-size: ${bannerBgSize};`);
             const bannerOverlayHTML = bulletinBannerBgDesignDataUrl
-                ? `<div id="bulletin-banner-overlay" style="background-image: url('${bulletinBannerBgDesignDataUrl}'); ${bannerSizeCSS} background-position: ${bannerBgPos}; opacity: ${bannerOpacity / 100}; mix-blend-mode: ${bannerBgBlend};" class="absolute inset-0 pointer-events-none z-0"></div>`
+                ? `<div id="bulletin-banner-overlay" style="background-image: url('${bulletinBannerBgDesignDataUrl}'); ${bannerSizeCSS} background-position: ${bannerBgPos}; opacity: ${bannerOpacity / 100}; mix-blend-mode: ${bannerBgBlend};" class="bulletin-banner-overlay absolute inset-0 pointer-events-none z-0"></div>`
                 : '';
 
             const bodySizeCSS = bodyBgSize === 'repeat'
@@ -2206,24 +2251,46 @@
                     ? `background-repeat: no-repeat; background-size: ${bodyScale}% auto;`
                     : `background-repeat: no-repeat; background-size: ${bodyBgSize};`);
             const bodyOverlayHTML = bulletinBodyBgDesignDataUrl
-                ? `<div id="bulletin-body-overlay" style="background-image: url('${bulletinBodyBgDesignDataUrl}'); ${bodySizeCSS} background-position: ${bodyBgPos}; opacity: ${bodyOpacity / 100}; mix-blend-mode: ${bodyBgBlend};" class="absolute inset-0 pointer-events-none z-0"></div>`
+                ? `<div style="background-image: url('${bulletinBodyBgDesignDataUrl}'); ${bodySizeCSS} background-position: ${bodyBgPos}; opacity: ${bodyOpacity / 100}; mix-blend-mode: ${bodyBgBlend};" class="bulletin-body-overlay absolute inset-0 pointer-events-none z-0"></div>`
                 : '';
 
             // Susun Sorotan Utama & Baki Program
             let featured = null;
-            let gridItems = [...validSelected];
+            let remainingItems = [...validSelected];
             if (showFeatured && validSelected.length > 0) {
                 if (featuredChoice !== 'AUTO') {
-                    const foundIdx = gridItems.findIndex(p => p.id === featuredChoice);
+                    const foundIdx = remainingItems.findIndex(p => p.id === featuredChoice);
                     if (foundIdx !== -1) {
-                        featured = gridItems.splice(foundIdx, 1)[0];
+                        featured = remainingItems.splice(foundIdx, 1)[0];
                     } else {
-                        featured = gridItems.shift();
+                        featured = remainingItems.shift();
                     }
                 } else {
-                    featured = gridItems.shift();
+                    featured = remainingItems.shift();
                 }
             }
+
+            // Pecahkan kepada beberapa halaman (Multi-page):
+            // Page 1: Limit 3 buletin sahaja (1 Sorotan Utama + 2 kad, atau 3 kad jika tiada Sorotan Utama)
+            // Page 2 & seterusnya: Limit 4 buletin satu page (tanpa Sorotan Utama)
+            const pages = [];
+            const page1CardLimit = featured ? 2 : 3;
+            const page1Cards = remainingItems.splice(0, page1CardLimit);
+            pages.push({
+                pageNumber: 1,
+                featured: featured,
+                cards: page1Cards
+            });
+
+            let pageNum = 2;
+            while (remainingItems.length > 0) {
+                pages.push({
+                    pageNumber: pageNum++,
+                    featured: null,
+                    cards: remainingItems.splice(0, 4)
+                });
+            }
+            const totalPages = pages.length;
 
             const accentSoftBg = hexToRgba(accentColor, 0.12);
             const accentSoftBorder = hexToRgba(accentColor, 0.3);
@@ -2247,129 +2314,159 @@
             const hasTopRow = Boolean(bulletinOrgLogoDataUrl || showOrgName || showEditionMeta);
             const topRowSpacingClass = (showMainTitle || bannerSubtitle) ? 'border-b pb-4 mb-6' : '';
 
-            container.innerHTML = `
-                <!-- Masthead / Kepala Surat Buletin -->
-                <div id="bulletin-banner-zone" style="${bannerBgStyle} color: ${bannerText};" class="relative overflow-hidden ${bannerPaddingClass} flex flex-col ${bannerAlignClass} ${bannerDragMode && bulletinBannerBgDesignDataUrl ? 'bg-design-interactive select-none' : ''}">
-                    ${bannerOverlayHTML}
-                    ${hasTopRow ? `
-                        <div style="border-color: ${hexToRgba(bannerText, 0.22)};" class="relative z-10 w-full flex flex-wrap items-center justify-between gap-4 ${topRowSpacingClass} text-xs uppercase tracking-widest opacity-95">
-                            ${orgLogoHTML}
-                            ${(showOrgName || showEditionMeta) ? `
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-end gap-1.5 sm:gap-3 min-w-0 text-right ml-auto">
-                                    ${showOrgName ? `<span contenteditable="true" data-edit-type="meta" data-edit-key="orgName" title="Klik untuk edit Nama Organisasi" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field px-1 -mx-1 font-semibold">${orgName}</span>` : ''}
-                                    ${(showOrgName && showEditionMeta) ? `<span class="hidden sm:inline opacity-50">&bull;</span>` : ''}
-                                    ${showEditionMeta ? `<span class="opacity-85"><span contenteditable="true" data-edit-type="meta" data-edit-key="edition" title="Klik untuk edit Label Edisi" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field px-1 -mx-1">${edition}</span> &bull; Diterbitkan: ${todayFormatted}</span>` : ''}
-                                </div>
-                            ` : ''}
+            const renderCardHTML = (prog) => `
+                <div style="background-color: ${cardBg}; border-color: ${subtleBorderColor}; border-radius: ${borderRadius};" class="flex flex-col border overflow-hidden shadow-sm">
+                    ${prog.gambar ? `
+                        <img src="${prog.gambar}" alt="${escapeHTML(prog.nama)}" style="border-color: ${subtleBorderColor};" class="w-full h-48 object-cover border-b">
+                    ` : (showPlaceholderImg ? `
+                        <div style="background-color: ${accentSoftBg}; border-color: ${subtleBorderColor}; color: ${accentColor};" class="w-full h-32 flex items-center justify-center border-b opacity-60">
+                            <i class="fa-regular fa-newspaper text-3xl"></i>
                         </div>
-                    ` : ''}
-                    ${showMainTitle ? `
-                        <h1 contenteditable="true" data-edit-type="meta" data-edit-key="mainTitle" title="Klik untuk edit Tajuk Utama e-Buletin" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field relative z-10 ${headingFontClass} ${titleSizeClass} font-bold tracking-tight leading-tight px-1 -mx-1">
-                            ${mainTitle}
-                        </h1>
-                    ` : ''}
-                    ${bannerSubtitle ? `
-                        <p contenteditable="true" data-edit-type="meta" data-edit-key="bannerSubtitle" title="Klik untuk edit Slogan Banner" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field relative z-10 ${showMainTitle ? 'mt-3' : ''} text-sm sm:text-base opacity-85 max-w-2xl font-light px-1 -mx-1 ${bannerAlign === 'center' ? 'mx-auto' : ''}">
-                            ${bannerSubtitle}
-                        </p>
-                    ` : ''}
-                </div>
-
-                <!-- Kandungan Artikel Buletin (Bahagian Bawah) -->
-                <div id="bulletin-body-zone" style="background-color: ${paperBg}; color: ${bodyColor};" class="relative overflow-hidden ${bodyFontClass} ${contentPaddingClass} ${bodyDragMode && bulletinBodyBgDesignDataUrl ? 'bg-design-interactive select-none' : ''}">
-                    ${bodyOverlayHTML}
-                    
-                    <div class="relative z-10 space-y-10">
-                    ${featured ? `
-                        <!-- SOROTAN UTAMA (ARTIKEL PERTAMA) -->
-                        <div style="border-color: ${accentColor};" class="border-b-2 pb-10">
-                            <div class="flex items-center gap-2 mb-3">
-                                <span style="background-color: ${accentColor}; color: #ffffff;" class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded">Sorotan Utama</span>
-                                <span style="color: ${bodyColor};" class="text-xs font-semibold opacity-75">${getMonthYearKey(featured.tarikhMula)}</span>
-                            </div>
-
-                            <h2 contenteditable="true" data-edit-type="program" data-program-id="${featured.id}" data-edit-field="nama" title="Klik untuk edit Nama Program" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" style="color: ${headingColor};" class="editable-field ${headingFontClass} text-2xl sm:text-3xl font-bold leading-snug mb-4 px-1 -mx-1">
-                                ${escapeHTML(featured.nama)}
-                            </h2>
-
-                            <!-- Metadata Bar -->
-                            <div class="flex flex-wrap gap-3 mb-6 text-xs">
-                                ${showUnit && featured.unit ? `
-                                    <span style="background-color: ${accentSoftBg}; border-color: ${accentSoftBorder}; color: ${accentColor};" class="border px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5">
-                                        <i class="fa-solid fa-building-user"></i> Unit: <span contenteditable="true" data-edit-type="program" data-program-id="${featured.id}" data-edit-field="unit" title="Klik untuk edit Unit" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field px-1">${escapeHTML(featured.unit)}</span>
-                                    </span>
-                                ` : ''}
-                                <span style="background-color: ${accentSoftBg}; border-color: ${accentSoftBorder}; color: ${accentColor};" class="border px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5">
-                                    <i class="fa-regular fa-calendar"></i> ${formatDateRangeMalay(featured.tarikhMula, featured.tarikhTamat)}
+                    ` : '')}
+                    <div class="p-5 flex-grow flex flex-col">
+                        ${showUnit && prog.unit ? `
+                            <div class="mb-2">
+                                <span contenteditable="true" data-edit-type="program" data-program-id="${prog.id}" data-edit-field="unit" title="Klik untuk edit Unit" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" style="background-color: ${accentSoftBg}; border-color: ${accentSoftBorder}; color: ${accentColor}; line-height: 1.2;" class="editable-field inline-flex items-center justify-center text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border">
+                                    ${escapeHTML(prog.unit)}
                                 </span>
-                                ${showDuration ? `
-                                    <span style="background-color: ${accentSoftBg}; border-color: ${accentSoftBorder}; color: ${accentColor};" class="border px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5">
-                                        <i class="fa-solid fa-hourglass-half"></i> Tempoh: ${featured.tempoh} Hari
-                                    </span>
-                                ` : ''}
                             </div>
-
-                            ${featured.gambar ? `
-                                <div style="border-radius: ${borderRadius}; border-color: ${subtleBorderColor};" class="mb-6 overflow-hidden border shadow-sm">
-                                    <img src="${featured.gambar}" alt="${escapeHTML(featured.nama)}" class="w-full max-h-[420px] object-cover">
-                                </div>
-                            ` : ''}
-
-                            <p contenteditable="true" data-edit-type="program" data-program-id="${featured.id}" data-edit-field="perincian" title="Klik untuk edit Perincian Program" onblur="handleInlineBulletinEdit(this)" style="color: ${bodyColor};" class="editable-field ${bodyTextSizeClass} leading-relaxed whitespace-pre-line px-1 -mx-1">
-                                ${escapeHTML(featured.perincian)}
-                            </p>
+                        ` : ''}
+                        <div style="color: ${accentColor};" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold mb-2">
+                            <span class="inline-flex items-center gap-1"><i class="fa-regular fa-calendar"></i><span>${formatDateRangeMalay(prog.tarikhMula, prog.tarikhTamat)}</span></span>
+                            ${showDuration ? `<span>&bull;</span><span>${prog.tempoh} Hari</span>` : ''}
                         </div>
-                    ` : ''}
-
-                    <!-- SENARAI ARTIKEL / KAD PROGRAM -->
-                    ${gridItems.length > 0 ? `
-                        <div>
-                            ${featured ? `<h3 style="color: ${bodyColor};" class="text-xs font-bold uppercase tracking-widest opacity-60 mb-6">Laporan Program Lain</h3>` : ''}
-                            <div class="grid ${gridClass} gap-8">
-                                ${gridItems.map(prog => `
-                                    <div style="background-color: ${cardBg}; border-color: ${subtleBorderColor}; border-radius: ${borderRadius};" class="flex flex-col border overflow-hidden shadow-sm">
-                                        ${prog.gambar ? `
-                                            <img src="${prog.gambar}" alt="${escapeHTML(prog.nama)}" style="border-color: ${subtleBorderColor};" class="w-full h-48 object-cover border-b">
-                                        ` : (showPlaceholderImg ? `
-                                            <div style="background-color: ${accentSoftBg}; border-color: ${subtleBorderColor}; color: ${accentColor};" class="w-full h-32 flex items-center justify-center border-b opacity-60">
-                                                <i class="fa-regular fa-newspaper text-3xl"></i>
-                                            </div>
-                                        ` : '')}
-                                        <div class="p-5 flex-grow flex flex-col">
-                                            ${showUnit && prog.unit ? `
-                                                <div class="mb-1.5">
-                                                    <span contenteditable="true" data-edit-type="program" data-program-id="${prog.id}" data-edit-field="unit" title="Klik untuk edit Unit" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" style="background-color: ${accentSoftBg}; border-color: ${accentSoftBorder}; color: ${accentColor};" class="editable-field inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border">
-                                                        ${escapeHTML(prog.unit)}
-                                                    </span>
-                                                </div>
-                                            ` : ''}
-                                            <div style="color: ${accentColor};" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold mb-2">
-                                                <span><i class="fa-regular fa-calendar mr-1"></i>${formatDateRangeMalay(prog.tarikhMula, prog.tarikhTamat)}</span>
-                                                ${showDuration ? `<span>&bull;</span><span>${prog.tempoh} Hari</span>` : ''}
-                                            </div>
-                                            <h4 contenteditable="true" data-edit-type="program" data-program-id="${prog.id}" data-edit-field="nama" title="Klik untuk edit Nama Program" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" style="color: ${headingColor};" class="editable-field ${headingFontClass} text-lg font-bold mb-2.5 leading-snug px-1 -mx-1">
-                                                ${escapeHTML(prog.nama)}
-                                            </h4>
-                                            <p contenteditable="true" data-edit-type="program" data-program-id="${prog.id}" data-edit-field="perincian" title="Klik untuk edit Perincian Program" onblur="handleInlineBulletinEdit(this)" style="color: ${bodyColor};" class="editable-field ${cardBodySizeClass} leading-relaxed whitespace-pre-line flex-grow px-1 -mx-1">
-                                                ${escapeHTML(prog.perincian)}
-                                            </p>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    ` : ''}
-
-                    ${showFooter ? `
-                        <!-- Footer Buletin -->
-                        <div style="border-color: ${subtleBorderColor}; color: ${bodyColor};" class="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-xs opacity-65">
-                            <span>${orgName} &bull; ${edition}</span>
-                            <span contenteditable="true" data-edit-type="meta" data-edit-key="footerNote" title="Klik untuk edit Teks Footer" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field px-1 -mx-1">${footerNote}</span>
-                        </div>
-                    ` : ''}
+                        <h4 contenteditable="true" data-edit-type="program" data-program-id="${prog.id}" data-edit-field="nama" title="Klik untuk edit Nama Program" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" style="color: ${headingColor}; ${headingFontFamilyCSS}" class="editable-field ${headingFontClass} text-lg font-bold mb-2.5 leading-snug px-1 -mx-1">
+                            ${escapeHTML(prog.nama)}
+                        </h4>
+                        <p contenteditable="true" data-edit-type="program" data-program-id="${prog.id}" data-edit-field="perincian" title="Klik untuk edit Perincian Program" onblur="handleInlineBulletinEdit(this)" style="color: ${bodyColor}; ${bodyFontFamilyCSS}" class="editable-field ${cardBodySizeClass} leading-relaxed whitespace-pre-line flex-grow px-1 -mx-1">
+                            ${escapeHTML(prog.perincian)}
+                        </p>
                     </div>
                 </div>
             `;
+
+            container.innerHTML = pages.map((page, pageIdx) => {
+                const isFirstPage = page.pageNumber === 1;
+                const pageIndicatorText = totalPages > 1 ? ` &bull; Muka Surat ${page.pageNumber} / ${totalPages}` : '';
+
+                const headerHTML = isFirstPage ? `
+                    <!-- Masthead / Kepala Surat Buletin (Halaman 1 Sahaja) -->
+                    <div id="bulletin-banner-zone" style="${bannerBgStyle} color: ${bannerText}; ${bodyFontFamilyCSS}" class="relative overflow-hidden ${bannerPaddingClass} flex flex-col ${bannerAlignClass} ${bannerDragMode && bulletinBannerBgDesignDataUrl ? 'bg-design-interactive select-none' : ''}">
+                        ${bannerOverlayHTML}
+                        ${hasTopRow ? `
+                            <div style="border-color: ${hexToRgba(bannerText, 0.22)};" class="relative z-10 w-full flex flex-wrap items-center justify-between gap-4 ${topRowSpacingClass} text-xs uppercase tracking-widest opacity-95">
+                                ${orgLogoHTML}
+                                ${(showOrgName || showEditionMeta) ? `
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-end gap-1.5 sm:gap-3 min-w-0 text-right ml-auto">
+                                        ${showOrgName ? `<span contenteditable="true" data-edit-type="meta" data-edit-key="orgName" title="Klik untuk edit Nama Organisasi" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field px-1 -mx-1 font-semibold">${orgName}</span>` : ''}
+                                        ${(showOrgName && showEditionMeta) ? `<span class="hidden sm:inline opacity-50">&bull;</span>` : ''}
+                                        ${showEditionMeta ? `<span class="opacity-85"><span contenteditable="true" data-edit-type="meta" data-edit-key="edition" title="Klik untuk edit Label Edisi" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field px-1 -mx-1">${edition}</span> &bull; Diterbitkan: ${todayFormatted}</span>` : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                        ${showMainTitle ? `
+                            <h1 contenteditable="true" data-edit-type="meta" data-edit-key="mainTitle" title="Klik untuk edit Tajuk Utama e-Buletin" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" style="${headingFontFamilyCSS}" class="editable-field relative z-10 ${headingFontClass} ${titleSizeClass} font-bold tracking-tight leading-tight px-1 -mx-1">
+                                ${mainTitle}
+                            </h1>
+                        ` : ''}
+                        ${bannerSubtitle ? `
+                            <p contenteditable="true" data-edit-type="meta" data-edit-key="bannerSubtitle" title="Klik untuk edit Slogan Banner" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" style="${bodyFontFamilyCSS}" class="editable-field relative z-10 ${showMainTitle ? 'mt-3' : ''} text-sm sm:text-base opacity-85 max-w-2xl font-light px-1 -mx-1 ${bannerAlign === 'center' ? 'mx-auto' : ''}">
+                                ${bannerSubtitle}
+                            </p>
+                        ` : ''}
+                    </div>
+                ` : `
+                    <!-- Kepala Halaman Sambungan (Muka Surat 2 dan Seterusnya) -->
+                    <div style="${bannerBgStyle} color: ${bannerText}; ${bodyFontFamilyCSS}" class="relative overflow-hidden px-8 py-4 sm:px-12 flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-widest">
+                        ${bannerOverlayHTML}
+                        <span style="${headingFontFamilyCSS}" class="relative z-10 font-bold tracking-wider">${mainTitle}</span>
+                        <span class="relative z-10 opacity-85">${orgName} &bull; Muka Surat ${page.pageNumber} / ${totalPages}</span>
+                    </div>
+                `;
+
+                return `
+                    <div class="flex flex-col gap-2">
+                        ${totalPages > 1 ? `
+                            <div class="flex items-center justify-between px-1 text-xs font-semibold text-slate-500 no-print">
+                                <span><i class="fa-regular fa-file-lines text-indigo-500 mr-1.5"></i>Halaman ${page.pageNumber} daripada ${totalPages} (${(page.featured ? 1 : 0) + page.cards.length} Buletin)</span>
+                                <span class="text-[11px] text-slate-400">${isFirstPage ? 'Had Maksimum Halaman 1: 3 Buletin (Termasuk Sorotan Utama)' : 'Had Maksimum Halaman Sambungan: 4 Buletin'}</span>
+                            </div>
+                        ` : ''}
+                        <article data-page-number="${page.pageNumber}" style="min-height: ${minHeight}; background-color: ${paperBg}; ${bodyFontFamilyCSS}" class="bulletin-page bg-white w-full shadow-xl border border-slate-200 rounded-none sm:rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+                            <div>
+                                ${headerHTML}
+
+                                <!-- Kandungan Artikel Buletin -->
+                                <div ${isFirstPage ? 'id="bulletin-body-zone"' : ''} style="background-color: ${paperBg}; color: ${bodyColor}; ${bodyFontFamilyCSS}" class="relative overflow-hidden ${bodyFontClass} ${contentPaddingClass} ${isFirstPage && bodyDragMode && bulletinBodyBgDesignDataUrl ? 'bg-design-interactive select-none' : ''}">
+                                    ${bodyOverlayHTML}
+                                    
+                                    <div class="relative z-10 space-y-10">
+                                    ${page.featured ? `
+                                        <!-- SOROTAN UTAMA (HANYA DI PAGE 1 SAHAJA) -->
+                                        <div style="border-color: ${accentColor};" class="border-b-2 pb-10">
+                                            <div class="flex items-center gap-2.5 mb-3">
+                                                <span style="background-color: ${accentColor}; color: #ffffff; line-height: 1;" class="inline-flex items-center justify-center text-[10px] font-bold uppercase tracking-widest px-2.5 py-1.5 rounded">SOROTAN UTAMA</span>
+                                                <span style="color: ${bodyColor}; line-height: 1;" class="inline-flex items-center text-xs font-semibold opacity-75">${getMonthYearKey(page.featured.tarikhMula)}</span>
+                                            </div>
+
+                                            <h2 contenteditable="true" data-edit-type="program" data-program-id="${page.featured.id}" data-edit-field="nama" title="Klik untuk edit Nama Program" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" style="color: ${headingColor}; ${headingFontFamilyCSS}" class="editable-field ${headingFontClass} text-2xl sm:text-3xl font-bold leading-snug mb-4 px-1 -mx-1">
+                                                ${escapeHTML(page.featured.nama)}
+                                            </h2>
+
+                                            <!-- Metadata Bar -->
+                                            <div class="flex flex-wrap items-center gap-3 mb-6 text-xs">
+                                                ${showUnit && page.featured.unit ? `
+                                                    <span style="background-color: ${accentSoftBg}; border-color: ${accentSoftBorder}; color: ${accentColor}; line-height: 1.2;" class="border px-3 py-1.5 rounded-lg font-semibold inline-flex items-center justify-center gap-1.5">
+                                                        <i class="fa-solid fa-building-user"></i><span>Unit:</span><span contenteditable="true" data-edit-type="program" data-program-id="${page.featured.id}" data-edit-field="unit" title="Klik untuk edit Unit" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field px-0.5">${escapeHTML(page.featured.unit)}</span>
+                                                    </span>
+                                                ` : ''}
+                                                <span style="background-color: ${accentSoftBg}; border-color: ${accentSoftBorder}; color: ${accentColor}; line-height: 1.2;" class="border px-3 py-1.5 rounded-lg font-semibold inline-flex items-center justify-center gap-1.5">
+                                                    <i class="fa-regular fa-calendar"></i><span>${formatDateRangeMalay(page.featured.tarikhMula, page.featured.tarikhTamat)}</span>
+                                                </span>
+                                                ${showDuration ? `
+                                                    <span style="background-color: ${accentSoftBg}; border-color: ${accentSoftBorder}; color: ${accentColor}; line-height: 1.2;" class="border px-3 py-1.5 rounded-lg font-semibold inline-flex items-center justify-center gap-1.5">
+                                                        <i class="fa-solid fa-hourglass-half"></i><span>Tempoh: ${page.featured.tempoh} Hari</span>
+                                                    </span>
+                                                ` : ''}
+                                            </div>
+
+                                            ${page.featured.gambar ? `
+                                                <div style="border-radius: ${borderRadius}; border-color: ${subtleBorderColor};" class="mb-6 overflow-hidden border shadow-sm">
+                                                    <img src="${page.featured.gambar}" alt="${escapeHTML(page.featured.nama)}" class="w-full max-h-[420px] object-cover">
+                                                </div>
+                                            ` : ''}
+
+                                            <p contenteditable="true" data-edit-type="program" data-program-id="${page.featured.id}" data-edit-field="perincian" title="Klik untuk edit Perincian Program" onblur="handleInlineBulletinEdit(this)" style="color: ${bodyColor}; ${bodyFontFamilyCSS}" class="editable-field ${bodyTextSizeClass} leading-relaxed whitespace-pre-line px-1 -mx-1">
+                                                ${escapeHTML(page.featured.perincian)}
+                                            </p>
+                                        </div>
+                                    ` : ''}
+
+                                    <!-- SENARAI ARTIKEL / KAD PROGRAM -->
+                                    ${page.cards.length > 0 ? `
+                                        <div>
+                                            ${page.featured ? `<h3 style="color: ${bodyColor};" class="text-xs font-bold uppercase tracking-widest opacity-60 mb-6">Laporan Program Lain</h3>` : ''}
+                                            <div class="grid ${gridClass} gap-8">
+                                                ${page.cards.map(prog => renderCardHTML(prog)).join('')}
+                                            </div>
+                                        </div>
+                                    ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+
+                            ${showFooter ? `
+                                <!-- Footer Buletin -->
+                                <div style="background-color: ${paperBg}; border-color: ${subtleBorderColor}; color: ${bodyColor}; ${bodyFontFamilyCSS}" class="relative z-10 px-8 sm:px-12 pb-8 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-xs opacity-65">
+                                    <span>${orgName} &bull; ${edition}${pageIndicatorText}</span>
+                                    <span contenteditable="true" data-edit-type="meta" data-edit-key="footerNote" title="Klik untuk edit Teks Footer" onblur="handleInlineBulletinEdit(this)" onkeydown="handleInlineKeydown(event, this, true)" class="editable-field px-1 -mx-1">${footerNote}</span>
+                                </div>
+                            ` : ''}
+                        </article>
+                    </div>
+                `;
+            }).join('');
 
             initBgDesignDragScroll('banner');
             initBgDesignDragScroll('body');
@@ -2483,7 +2580,9 @@
                 return;
             }
 
-            const element = document.getElementById('bulletin-printable');
+            const pageElements = Array.from(document.querySelectorAll('#bulletin-printable .bulletin-page'));
+            if (pageElements.length === 0) return;
+
             const btn = document.getElementById('download-jpeg-btn');
             const originalHTML = btn.innerHTML;
 
@@ -2491,23 +2590,138 @@
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menjana JPEG...`;
 
             try {
-                // Pastikan skrol di atas supaya tangkapan kanvas tepat
-                const canvas = await html2canvas(element, {
-                    scale: 2, // Resolusi tinggi (2x)
-                    useCORS: true,
-                    backgroundColor: '#ffffff',
-                    logging: false
-                });
+                const dateStamp = new Date().toISOString().slice(0, 10);
+                const totalPages = pageElements.length;
 
-                const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
-                const link = document.createElement('a');
-                link.href = jpegDataUrl;
-                link.download = `ebuletin_${new Date().toISOString().slice(0, 10)}.jpeg`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                for (let idx = 0; idx < totalPages; idx++) {
+                    const pageEl = pageElements[idx];
+                    if (totalPages > 1) {
+                        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menjana Halaman ${idx + 1}/${totalPages}...`;
+                    }
 
-                showToast("Fail imej .jpeg e-Buletin berjaya dimuat turun!");
+                    const canvas = await html2canvas(pageEl, {
+                        scale: 2, // Resolusi tinggi (2x)
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        logging: false,
+                        onclone: (clonedDoc) => {
+                            const clonedArticle = clonedDoc.querySelector(`.bulletin-page[data-page-number="${idx + 1}"]`);
+                            if (!clonedArticle) return;
+
+                            clonedArticle.querySelectorAll('.editable-field').forEach(el => {
+                                el.removeAttribute('contenteditable');
+                                el.style.boxShadow = 'none';
+                            });
+
+                            clonedArticle.querySelectorAll('span.rounded, span.rounded-lg').forEach(badge => {
+                                const rect = badge.getBoundingClientRect();
+                                if (!rect || rect.width === 0 || rect.height === 0) return;
+
+                                const cs = clonedDoc.defaultView.getComputedStyle(badge);
+                                const dpr = 2;
+                                const badgeCanvas = clonedDoc.createElement('canvas');
+                                badgeCanvas.width = Math.ceil(rect.width * dpr);
+                                badgeCanvas.height = Math.ceil(rect.height * dpr);
+                                badgeCanvas.style.width = `${rect.width}px`;
+                                badgeCanvas.style.height = `${rect.height}px`;
+                                badgeCanvas.style.display = 'inline-block';
+                                badgeCanvas.style.verticalAlign = 'middle';
+
+                                const ctx = badgeCanvas.getContext('2d');
+                                ctx.scale(dpr, dpr);
+
+                                const w = rect.width;
+                                const h = rect.height;
+                                const r = parseFloat(cs.borderTopLeftRadius) || (badge.classList.contains('rounded-lg') ? 8 : 4);
+                                const bw = parseFloat(cs.borderTopWidth) || 0;
+
+                                const drawRoundRect = (x, y, rw, rh, rad) => {
+                                    const radius = Math.min(rad, rw / 2, rh / 2);
+                                    ctx.beginPath();
+                                    ctx.moveTo(x + radius, y);
+                                    ctx.arcTo(x + rw, y, x + rw, y + rh, radius);
+                                    ctx.arcTo(x + rw, y + rh, x, y + rh, radius);
+                                    ctx.arcTo(x, y + rh, x, y, radius);
+                                    ctx.arcTo(x, y, x + rw, y, radius);
+                                    ctx.closePath();
+                                };
+
+                                if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') {
+                                    drawRoundRect(bw / 2, bw / 2, w - bw, h - bw, r);
+                                    ctx.fillStyle = cs.backgroundColor;
+                                    ctx.fill();
+                                }
+
+                                if (bw > 0 && cs.borderTopColor) {
+                                    drawRoundRect(bw / 2, bw / 2, w - bw, h - bw, r);
+                                    ctx.lineWidth = bw;
+                                    ctx.strokeStyle = cs.borderTopColor;
+                                    ctx.stroke();
+                                }
+
+                                const segments = [];
+                                const iconEl = badge.querySelector('i');
+                                if (iconEl) {
+                                    const iconCs = clonedDoc.defaultView.getComputedStyle(iconEl, '::before');
+                                    let glyph = iconCs.content || '';
+                                    if (glyph.startsWith('"') || glyph.startsWith("'")) {
+                                        glyph = glyph.slice(1, -1);
+                                    }
+                                    if (glyph && glyph !== 'none') {
+                                        segments.push({
+                                            text: glyph,
+                                            font: `${iconCs.fontWeight || '900'} ${iconCs.fontSize || cs.fontSize} ${iconCs.fontFamily || '"Font Awesome 6 Free"'}`
+                                        });
+                                    }
+                                }
+
+                                const rawText = (badge.innerText || badge.textContent || '').replace(/\s+/g, ' ').trim();
+                                if (rawText) {
+                                    segments.push({
+                                        text: rawText,
+                                        font: `${cs.fontWeight || '600'} ${cs.fontSize || '12px'} ${cs.fontFamily || 'Inter, sans-serif'}`
+                                    });
+                                }
+
+                                const gap = segments.length > 1 ? 6 : 0;
+                                let totalContentWidth = 0;
+                                segments.forEach((seg, sIdx) => {
+                                    ctx.font = seg.font;
+                                    seg.width = ctx.measureText(seg.text).width;
+                                    totalContentWidth += seg.width + (sIdx > 0 ? gap : 0);
+                                });
+
+                                let curX = (w - totalContentWidth) / 2;
+                                ctx.fillStyle = cs.color || '#ffffff';
+                                ctx.textBaseline = 'middle';
+                                ctx.textAlign = 'left';
+
+                                segments.forEach((seg, sIdx) => {
+                                    if (sIdx > 0) curX += gap;
+                                    ctx.font = seg.font;
+                                    ctx.fillText(seg.text, curX, h / 2);
+                                    curX += seg.width;
+                                });
+
+                                badge.parentNode.replaceChild(badgeCanvas, badge);
+                            });
+                        }
+                    });
+
+                    const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    const link = document.createElement('a');
+                    link.href = jpegDataUrl;
+                    link.download = totalPages > 1
+                        ? `ebuletin_${dateStamp}_page${idx + 1}.jpeg`
+                        : `ebuletin_${dateStamp}.jpeg`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+
+                showToast(totalPages > 1
+                    ? `${totalPages} fail imej .jpeg e-Buletin berjaya dimuat turun!`
+                    : "Fail imej .jpeg e-Buletin berjaya dimuat turun!");
             } catch (err) {
                 console.error("Ralat menjana JPEG:", err);
                 showToast("Gagal menjana imej JPEG. Sila cuba lagi.", "error");
