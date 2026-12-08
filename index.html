@@ -187,7 +187,7 @@
                         </button>
                     </div>
 
-                    <button onclick="requestClearAll()" title="Padam Semua Data Sementara" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition">
+                    <button onclick="requestClearAll()" id="clear-all-btn" title="Padam Semua Data Sementara" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition">
                         <i class="fa-solid fa-trash-can"></i>
                     </button>
                 </div>
@@ -197,15 +197,15 @@
             <nav class="flex space-x-2 mt-5 border-b border-slate-100 overflow-x-auto pb-1" aria-label="Tabs">
                 <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn active flex items-center gap-2 px-4 py-2.5 text-sm rounded-t-xl border-b-2 transition whitespace-nowrap border-indigo-600 text-indigo-600 bg-indigo-50/50 font-semibold">
                     <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center bg-indigo-600 text-white">1</span>
-                    Pengisian Maklumat
+                    <span class="tab-label">Pengisian Maklumat</span>
                 </button>
                 <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm rounded-t-xl border-b-2 hover:text-slate-700 hover:bg-slate-50 transition whitespace-nowrap border-transparent text-slate-500 font-medium">
                     <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center bg-slate-200 text-slate-600">2</span>
-                    Pilihan Maklumat (Mengikut Bulan)
+                    <span class="tab-label">Pilihan Maklumat (Mengikut Bulan)</span>
                 </button>
                 <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm rounded-t-xl border-b-2 hover:text-slate-700 hover:bg-slate-50 transition whitespace-nowrap border-transparent text-slate-500 font-medium">
                     <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center bg-slate-200 text-slate-600">3</span>
-                    Preview e-Buletin
+                    <span class="tab-label">Preview e-Buletin</span>
                 </button>
             </nav>
         </div>
@@ -330,7 +330,7 @@
                         <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
                             <span id="recent-filter-summary" class="text-xs text-slate-400">Memaparkan 0 daripada 0 rekod</span>
                             <button onclick="switchTab('tab2')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
-                                Ke Pilihan e-Buletin <i class="fa-solid fa-arrow-right"></i>
+                                <span>Ke Pilihan e-Buletin</span> <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                     </div>
@@ -406,7 +406,7 @@
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-4 flex flex-wrap items-center justify-between gap-4 no-print">
                 <div class="flex items-center gap-3">
                     <button onclick="switchTab('tab2')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-arrow-left"></i> Ubah Pilihan
+                        <i class="fa-solid fa-arrow-left"></i> <span>Ubah Pilihan</span>
                     </button>
                     <button type="button" onclick="toggleCustomizerPanel()" id="toggle-customizer-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-sliders"></i>
@@ -414,21 +414,21 @@
                         <i class="fa-solid fa-chevron-up text-[10px]" id="customizer-chevron"></i>
                     </button>
                     <span class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-xl">
-                        <i class="fa-solid fa-pen-nib text-emerald-600"></i> Klik terus pada mana-mana teks dalam pratonton untuk mengedit
+                        <i class="fa-solid fa-pen-nib text-emerald-600"></i> <span>Klik terus pada mana-mana teks dalam pratonton untuk mengedit</span>
                     </span>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
                     <button onclick="downloadBulletinHTML()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-download"></i> Muat Turun HTML
+                        <i class="fa-solid fa-download"></i> <span>Muat Turun HTML</span>
                     </button>
 
                     <button id="download-jpeg-btn" onclick="downloadBulletinJPEG()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-image"></i> Muat Turun JPEG
+                        <i class="fa-solid fa-file-image"></i> <span>Muat Turun JPEG</span>
                     </button>
 
                     <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                        <i class="fa-solid fa-print"></i> <span>Cetak / Simpan PDF</span>
                     </button>
                 </div>
             </div>
@@ -445,271 +445,305 @@
                     </div>
 
                     <!-- Pratetap Pantas & Set Semula -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-medium text-slate-500 mr-1">Pratetap:</span>
-                        <button type="button" onclick="applyBulletinPreset('indigo')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">Biru Korporat</button>
-                        <button type="button" onclick="applyBulletinPreset('emerald')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Hijau Zamrud</button>
-                        <button type="button" onclick="applyBulletinPreset('rose')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">Merah Klasik</button>
-                        <button type="button" onclick="applyBulletinPreset('amber')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">Emas Diraja</button>
-                        <button type="button" onclick="applyBulletinPreset('dark')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition">Mod Gelap</button>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-xs font-semibold text-slate-500 mr-1">Pratetap:</span>
+                        <button type="button" onclick="applyBulletinPreset('indigo')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">Biru Korporat</button>
+                        <button type="button" onclick="applyBulletinPreset('emerald')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Hijau Zamrud</button>
+                        <button type="button" onclick="applyBulletinPreset('rose')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">Merah Klasik</button>
+                        <button type="button" onclick="applyBulletinPreset('amber')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">Emas Diraja</button>
+                        <button type="button" onclick="applyBulletinPreset('dark')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 text-white hover:bg-slate-900 transition">Mod Gelap</button>
+                        
+                        <!-- 12 Palet Tambahan Berdasarkan Gambar -->
+                        <button type="button" onclick="applyBulletinPreset('powerful')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #171717 50%, #00B4D8 50%);"></span>Powerful
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('popular')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #023E58 50%, #F77F00 50%);"></span>Popular
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('cool')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #1A5276 50%, #5DADE2 50%);"></span>Cool
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('futuristic')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #3A0CA3 50%, #F72585 50%);"></span>Futuristic
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('vintage')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #0D2C40 50%, #C84B31 50%);"></span>Vintage
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('natural')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #8C735B 50%, #C8A287 50%);"></span>Natural
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('exclusive')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #0B0E17 50%, #4A1C2A 50%);"></span>Exclusive
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('soft')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #F4C2C9 50%, #CBE4F9 50%);"></span>Soft
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('warm')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #96785E 50%, #D48C55 50%);"></span>Warm
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('darkPalette')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #161618 50%, #5B5475 50%);"></span>Dark Palette
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('traditional')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #42210B 50%, #9E1B08 50%);"></span>Traditional
+                        </button>
+                        <button type="button" onclick="applyBulletinPreset('romantic')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #E89CA8 50%, #D4BCCB 50%);"></span>Romantic
+                        </button>
                     </div>
                 </div>
 
+                <!-- Grid 3 Kolum Penyesuaian Penuh -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     
-                    <!-- Lajur 1: Warna Latar Belakang & Banner -->
-                    <div class="space-y-3.5 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                            <i class="fa-solid fa-fill-drip text-indigo-500"></i> Warna &amp; Latar Belakang
+                    <!-- KOLUM 1: WARNA & LATAR BELAKANG -->
+                    <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-fill-drip"></i> Warna &amp; Latar Belakang
                         </h4>
 
-                        <!-- Pemilih Warna Banner & Kertas -->
-                        <div class="grid grid-cols-2 gap-2.5">
+                        <!-- Warna Banner & Gradien -->
+                        <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">Banner Utama</label>
-                                <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
-                                    <input type="color" id="cust-banner-bg1" value="#1e1b4b" oninput="renderBulletinPreview()" class="w-6 h-6 rounded cursor-pointer border-0 p-0 bg-transparent flex-shrink-0">
-                                    <span id="lbl-banner-bg1" class="text-[11px] font-mono text-slate-600 truncate">#1e1b4b</span>
+                                <div class="flex items-center gap-2 bg-white p-1.5 rounded-lg border border-slate-200">
+                                    <input type="color" id="cust-banner-bg1" value="#1e1b4b" oninput="renderBulletinPreview()" class="w-6 h-6 rounded cursor-pointer border-0 p-0">
+                                    <span id="lbl-banner-bg1" class="text-[11px] font-mono text-slate-500">#1e1b4b</span>
                                 </div>
                             </div>
                             <div>
                                 <div class="flex items-center justify-between mb-1">
                                     <label class="text-[11px] font-semibold text-slate-600">Gradien 2</label>
-                                    <input type="checkbox" id="cust-banner-gradient" checked="" onchange="renderBulletinPreview()" title="Aktifkan Gradien Banner" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                    <input type="checkbox" id="cust-banner-gradient" checked="" onchange="renderBulletinPreview()" class="w-3.5 h-3.5 rounded text-indigo-600 cursor-pointer" title="Aktifkan Gradien">
                                 </div>
-                                <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
-                                    <input type="color" id="cust-banner-bg2" value="#1e3a8a" oninput="renderBulletinPreview()" class="w-6 h-6 rounded cursor-pointer border-0 p-0 bg-transparent flex-shrink-0">
-                                    <span id="lbl-banner-bg2" class="text-[11px] font-mono text-slate-600 truncate">#1e3a8a</span>
+                                <div class="flex items-center gap-2 bg-white p-1.5 rounded-lg border border-slate-200">
+                                    <input type="color" id="cust-banner-bg2" value="#1e3a8a" oninput="renderBulletinPreview()" class="w-6 h-6 rounded cursor-pointer border-0 p-0">
+                                    <span id="lbl-banner-bg2" class="text-[11px] font-mono text-slate-500">#1e3a8a</span>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- Warna Teks Banner, Aksen & Latar Kertas -->
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Teks Banner</label>
-                                <div class="flex items-center justify-center bg-white py-1 px-2 rounded-lg border border-slate-200">
-                                    <input type="color" id="cust-banner-text" value="#ffffff" oninput="renderBulletinPreview()" class="w-full h-6 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Teks Banner</label>
+                                <div class="flex items-center bg-white p-1.5 rounded-lg border border-slate-200">
+                                    <input type="color" id="cust-banner-text" value="#ffffff" oninput="renderBulletinPreview()" class="w-full h-5 rounded cursor-pointer border-0 p-0">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Warna Aksen</label>
-                                <div class="flex items-center justify-center bg-white py-1 px-2 rounded-lg border border-slate-200">
-                                    <input type="color" id="cust-accent-color" value="#4f46e5" oninput="renderBulletinPreview()" class="w-full h-6 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Warna Aksen</label>
+                                <div class="flex items-center bg-white p-1.5 rounded-lg border border-slate-200">
+                                    <input type="color" id="cust-accent-color" value="#4f46e5" oninput="renderBulletinPreview()" class="w-full h-5 rounded cursor-pointer border-0 p-0">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Latar Kertas</label>
-                                <div class="flex items-center justify-center bg-white py-1 px-2 rounded-lg border border-slate-200">
-                                    <input type="color" id="cust-paper-bg" value="#ffffff" oninput="renderBulletinPreview()" class="w-full h-6 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Latar Kertas</label>
+                                <div class="flex items-center bg-white p-1.5 rounded-lg border border-slate-200">
+                                    <input type="color" id="cust-paper-bg" value="#ffffff" oninput="renderBulletinPreview()" class="w-full h-5 rounded cursor-pointer border-0 p-0">
                                 </div>
                             </div>
                         </div>
 
+                        <!-- Warna Kad & Teks Kandungan -->
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Latar Kad</label>
-                                <div class="flex items-center justify-center bg-white py-1 px-2 rounded-lg border border-slate-200">
-                                    <input type="color" id="cust-card-bg" value="#f8fafc" oninput="renderBulletinPreview()" class="w-full h-6 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Latar Kad</label>
+                                <div class="flex items-center bg-white p-1.5 rounded-lg border border-slate-200">
+                                    <input type="color" id="cust-card-bg" value="#f8fafc" oninput="renderBulletinPreview()" class="w-full h-5 rounded cursor-pointer border-0 p-0">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Teks Tajuk</label>
-                                <div class="flex items-center justify-center bg-white py-1 px-2 rounded-lg border border-slate-200">
-                                    <input type="color" id="cust-heading-color" value="#0f172a" oninput="renderBulletinPreview()" class="w-full h-6 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Teks Tajuk</label>
+                                <div class="flex items-center bg-white p-1.5 rounded-lg border border-slate-200">
+                                    <input type="color" id="cust-heading-color" value="#0f172a" oninput="renderBulletinPreview()" class="w-full h-5 rounded cursor-pointer border-0 p-0">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Teks Isi</label>
-                                <div class="flex items-center justify-center bg-white py-1 px-2 rounded-lg border border-slate-200">
-                                    <input type="color" id="cust-body-color" value="#334155" oninput="renderBulletinPreview()" class="w-full h-6 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Teks Isi</label>
+                                <div class="flex items-center bg-white p-1.5 rounded-lg border border-slate-200">
+                                    <input type="color" id="cust-body-color" value="#334155" oninput="renderBulletinPreview()" class="w-full h-5 rounded cursor-pointer border-0 p-0">
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Muat Naik Imej Design / Latar Belakang (2 Bahagian Berasingan: Banner & Bahagian Bawah) -->
-                        <div class="pt-3 mt-1 border-t border-slate-200/80 space-y-2.5">
-                            
-                            <!-- 1. Imej Design Banner (Bahagian Atas) -->
-                            <div class="space-y-2 bg-white p-2.5 rounded-lg border border-slate-200">
-                                <div class="flex items-center justify-between">
-                                    <label class="block text-[11px] font-semibold text-slate-700">
-                                        <i class="fa-regular fa-image text-indigo-500 mr-1"></i> Design Banner (Atas)
-                                    </label>
-                                    <button type="button" id="remove-banner-design-btn" onclick="removeBannerBgDesign()" class="hidden text-[10px] font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
-                                        Buang
-                                    </button>
-                                </div>
-
-                                <label class="flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50/70 hover:border-indigo-400 hover:bg-indigo-50/30 text-[11px] font-medium text-slate-600 cursor-pointer transition">
-                                    <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i>
-                                    <span id="banner-design-filename" class="truncate">Muat Naik Design Banner</span>
-                                    <input type="file" id="cust-banner-design-input" accept="image/*" class="hidden" onchange="handleBannerBgDesignUpload(event)">
+                        <!-- 1. Muat Naik Imej Design Banner (Atas) -->
+                        <div class="pt-3 border-t border-slate-200/80 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <label class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-image text-indigo-500"></i> Design Banner (Atas)
                                 </label>
-
-                                <div id="banner-design-controls" class="hidden space-y-2 pt-1.5 border-t border-slate-100">
-                                    <div>
-                                        <div class="flex justify-between items-center mb-0.5">
-                                            <label class="text-[10px] font-semibold text-slate-600">Kelegapan Banner (Opacity)</label>
-                                            <span id="lbl-banner-opacity" class="text-[10px] font-mono font-semibold text-indigo-600">35%</span>
-                                        </div>
-                                        <input type="range" id="cust-banner-opacity" min="5" max="100" value="35" oninput="renderBulletinPreview()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
-                                    </div>
-
-                                    <!-- Pelaras Saiz (Drag Slider / Scroll) -->
-                                    <div>
-                                        <div class="flex justify-between items-center mb-0.5">
-                                            <label class="text-[10px] font-semibold text-slate-600">Saiz / Zum Design (Drag / Scroll)</label>
-                                            <div class="flex items-center gap-1.5">
-                                                <span id="lbl-banner-scale" class="text-[10px] font-mono font-semibold text-indigo-600">100%</span>
-                                                <button type="button" onclick="resetBgDesignTransform('banner')" title="Set Semula Saiz & Posisi" class="text-[9px] text-slate-500 hover:text-indigo-600 underline">Reset</button>
-                                            </div>
-                                        </div>
-                                        <input type="range" id="cust-banner-scale" min="20" max="250" value="100" oninput="onBgDesignScaleSlider('banner')" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
-                                    </div>
-
-                                    <div class="grid grid-cols-3 gap-1.5">
-                                        <div>
-                                            <label class="block text-[9px] font-semibold text-slate-500 mb-0.5">Mod Paparan</label>
-                                            <select id="cust-banner-bg-size" onchange="renderBulletinPreview()" class="w-full px-1.5 py-1 rounded border border-slate-200 bg-slate-50 text-[10px] text-slate-700">
-                                                <option value="custom">Skala Bebas</option>
-                                                <option value="cover">Cover</option>
-                                                <option value="contain">Contain</option>
-                                                <option value="repeat">Ulang</option>
-                                            </select>
-                                        </div>
-                                        <div>
-                                            <label class="block text-[9px] font-semibold text-slate-500 mb-0.5">Posisi</label>
-                                            <select id="cust-banner-bg-position" onchange="onBgDesignPresetPosChange('banner')" class="w-full px-1.5 py-1 rounded border border-slate-200 bg-slate-50 text-[10px] text-slate-700">
-                                                <option value="50% 50%">Tengah</option>
-                                                <option value="50% 0%">Atas</option>
-                                                <option value="50% 100%">Bawah</option>
-                                                <option value="custom">Tersuai (Drag)</option>
-                                            </select>
-                                        </div>
-                                        <div>
-                                            <label class="block text-[9px] font-semibold text-slate-500 mb-0.5">Adunan</label>
-                                            <select id="cust-banner-bg-blend" onchange="renderBulletinPreview()" class="w-full px-1.5 py-1 rounded border border-slate-200 bg-slate-50 text-[10px] text-slate-700">
-                                                <option value="normal">Normal</option>
-                                                <option value="multiply">Multiply</option>
-                                                <option value="overlay">Overlay</option>
-                                                <option value="soft-light">Soft Light</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <label class="flex items-center gap-1.5 text-[10px] font-medium text-indigo-700 bg-indigo-50/70 px-2 py-1 rounded border border-indigo-100 cursor-pointer">
-                                        <input type="checkbox" id="cust-banner-drag-mode" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                        <span>Aktifkan Drag &amp; Scroll terus pada Banner</span>
-                                    </label>
-                                </div>
+                                <button type="button" id="remove-banner-design-btn" onclick="removeBannerBgDesign()" class="text-[11px] font-semibold text-rose-600 hover:text-rose-700 hidden">
+                                    <i class="fa-solid fa-trash-can"></i> Buang
+                                </button>
                             </div>
 
-                            <!-- 2. Imej Design Bahagian Bawah (Kandungan Kertas) -->
-                            <div class="space-y-2 bg-white p-2.5 rounded-lg border border-slate-200">
-                                <div class="flex items-center justify-between">
-                                    <label class="block text-[11px] font-semibold text-slate-700">
-                                        <i class="fa-regular fa-file-image text-emerald-600 mr-1"></i> Design Bahagian Bawah
-                                    </label>
-                                    <button type="button" id="remove-body-design-btn" onclick="removeBodyBgDesign()" class="hidden text-[10px] font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
-                                        Buang
-                                    </button>
+                            <label class="flex items-center justify-center gap-2 px-3 py-2 bg-white hover:bg-indigo-50 border border-dashed border-slate-300 hover:border-indigo-400 rounded-xl cursor-pointer transition text-xs font-semibold text-slate-600 hover:text-indigo-600">
+                                <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i>
+                                <span id="banner-design-filename" class="truncate">Muat Naik Design Banner</span>
+                                <input type="file" id="cust-banner-design-input" accept="image/*" class="hidden" onchange="handleBannerBgDesignUpload(event)">
+                            </label>
+
+                            <div id="banner-design-controls" class="space-y-2.5 hidden bg-white p-2.5 rounded-lg border border-slate-200/80">
+                                <!-- Kawalan Saiz (Drag Slider / Scroll) -->
+                                <div>
+                                    <div class="flex justify-between items-center text-[10px] font-semibold text-slate-600 mb-0.5">
+                                        <span>Saiz / Zum (Drag &amp; Scroll): <strong id="lbl-banner-scale" class="text-indigo-600">100%</strong></span>
+                                        <button type="button" onclick="resetBgDesignTransform('banner')" class="text-[10px] text-slate-400 hover:text-indigo-600 underline">Reset</button>
+                                    </div>
+                                    <input type="range" id="cust-banner-scale" min="20" max="250" value="100" oninput="onBgDesignScaleSlider('banner')" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
                                 </div>
 
-                                <label class="flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/30 text-[11px] font-medium text-slate-600 cursor-pointer transition">
-                                    <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i>
-                                    <span id="body-design-filename" class="truncate">Muat Naik Design Bawah</span>
-                                    <input type="file" id="cust-body-design-input" accept="image/*" class="hidden" onchange="handleBodyBgDesignUpload(event)">
+                                <label class="flex items-center gap-2 text-[10px] font-semibold text-indigo-700 bg-indigo-50/70 px-2 py-1.5 rounded border border-indigo-100 cursor-pointer select-none">
+                                    <input type="checkbox" id="cust-banner-drag-mode" onchange="renderBulletinPreview()" class="w-3.5 h-3.5 rounded text-indigo-600 cursor-pointer">
+                                    <span>Aktifkan Drag &amp; Scroll terus pada Banner</span>
                                 </label>
 
-                                <div id="body-design-controls" class="hidden space-y-2 pt-1.5 border-t border-slate-100">
+                                <div>
+                                    <div class="flex justify-between text-[10px] font-semibold text-slate-500 mb-0.5">
+                                        <span>Kelegapan Banner</span>
+                                        <span id="lbl-banner-opacity">35%</span>
+                                    </div>
+                                    <input type="range" id="cust-banner-opacity" min="5" max="100" value="35" oninput="renderBulletinPreview()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5">
                                     <div>
-                                        <div class="flex justify-between items-center mb-0.5">
-                                            <label class="text-[10px] font-semibold text-slate-600">Kelegapan Bawah (Opacity)</label>
-                                            <span id="lbl-body-opacity" class="text-[10px] font-mono font-semibold text-emerald-600">25%</span>
-                                        </div>
-                                        <input type="range" id="cust-body-opacity" min="5" max="100" value="25" oninput="renderBulletinPreview()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Mod Saiz</label>
+                                        <select id="cust-banner-bg-size" onchange="renderBulletinPreview()" class="w-full px-1.5 py-1 rounded border border-slate-200 text-[10px] bg-slate-50">
+                                            <option value="custom" selected="">Skala Zum</option>
+                                            <option value="cover">Penuh (Cover)</option>
+                                            <option value="contain">Muat (Contain)</option>
+                                            <option value="repeat">Corak Ulang</option>
+                                        </select>
                                     </div>
-
-                                    <!-- Pelaras Saiz (Drag Slider / Scroll) -->
                                     <div>
-                                        <div class="flex justify-between items-center mb-0.5">
-                                            <label class="text-[10px] font-semibold text-slate-600">Saiz / Zum Design (Drag / Scroll)</label>
-                                            <div class="flex items-center gap-1.5">
-                                                <span id="lbl-body-scale" class="text-[10px] font-mono font-semibold text-emerald-600">100%</span>
-                                                <button type="button" onclick="resetBgDesignTransform('body')" title="Set Semula Saiz & Posisi" class="text-[9px] text-slate-500 hover:text-emerald-600 underline">Reset</button>
-                                            </div>
-                                        </div>
-                                        <input type="range" id="cust-body-scale" min="20" max="250" value="100" oninput="onBgDesignScaleSlider('body')" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Posisi</label>
+                                        <select id="cust-banner-bg-position" onchange="onBgDesignPresetPosChange('banner')" class="w-full px-1.5 py-1 rounded border border-slate-200 text-[10px] bg-slate-50">
+                                            <option value="50% 50%" selected="">Tengah</option>
+                                            <option value="50% 0%">Atas</option>
+                                            <option value="50% 100%">Bawah</option>
+                                            <option value="0% 50%">Kiri</option>
+                                            <option value="100% 50%">Kanan</option>
+                                            <option value="custom">Tersuai (Seret)</option>
+                                        </select>
                                     </div>
-
-                                    <div class="grid grid-cols-3 gap-1.5">
-                                        <div>
-                                            <label class="block text-[9px] font-semibold text-slate-500 mb-0.5">Mod Paparan</label>
-                                            <select id="cust-body-bg-size" onchange="renderBulletinPreview()" class="w-full px-1.5 py-1 rounded border border-slate-200 bg-slate-50 text-[10px] text-slate-700">
-                                                <option value="custom">Skala Bebas</option>
-                                                <option value="cover">Cover</option>
-                                                <option value="contain">Contain</option>
-                                                <option value="repeat">Ulang</option>
-                                            </select>
-                                        </div>
-                                        <div>
-                                            <label class="block text-[9px] font-semibold text-slate-500 mb-0.5">Posisi</label>
-                                            <select id="cust-body-bg-position" onchange="onBgDesignPresetPosChange('body')" class="w-full px-1.5 py-1 rounded border border-slate-200 bg-slate-50 text-[10px] text-slate-700">
-                                                <option value="50% 50%">Tengah</option>
-                                                <option value="50% 0%">Atas</option>
-                                                <option value="50% 100%">Bawah</option>
-                                                <option value="custom">Tersuai (Drag)</option>
-                                            </select>
-                                        </div>
-                                        <div>
-                                            <label class="block text-[9px] font-semibold text-slate-500 mb-0.5">Adunan</label>
-                                            <select id="cust-body-bg-blend" onchange="renderBulletinPreview()" class="w-full px-1.5 py-1 rounded border border-slate-200 bg-slate-50 text-[10px] text-slate-700">
-                                                <option value="normal">Normal</option>
-                                                <option value="multiply">Multiply</option>
-                                                <option value="overlay">Overlay</option>
-                                                <option value="soft-light">Soft Light</option>
-                                            </select>
-                                        </div>
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Adunan</label>
+                                        <select id="cust-banner-bg-blend" onchange="renderBulletinPreview()" class="w-full px-1.5 py-1 rounded border border-slate-200 text-[10px] bg-slate-50">
+                                            <option value="normal">Biasa</option>
+                                            <option value="multiply">Multiply</option>
+                                            <option value="overlay">Overlay</option>
+                                            <option value="soft-light">Soft Light</option>
+                                            <option value="screen">Screen</option>
+                                        </select>
                                     </div>
-
-                                    <label class="flex items-center gap-1.5 text-[10px] font-medium text-emerald-700 bg-emerald-50/70 px-2 py-1 rounded border border-emerald-100 cursor-pointer">
-                                        <input type="checkbox" id="cust-body-drag-mode" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                                        <span>Aktifkan Drag &amp; Scroll terus pada Bawah</span>
-                                    </label>
                                 </div>
                             </div>
+                        </div>
 
+                        <!-- 2. Muat Naik Imej Design Bahagian Bawah (Kandungan Kertas) -->
+                        <div class="pt-3 border-t border-slate-200/80 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <label class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-file-image text-emerald-600"></i> Design Bahagian Bawah
+                                </label>
+                                <button type="button" id="remove-body-design-btn" onclick="removeBodyBgDesign()" class="text-[11px] font-semibold text-rose-600 hover:text-rose-700 hidden">
+                                    <i class="fa-solid fa-trash-can"></i> Buang
+                                </button>
+                            </div>
+
+                            <label class="flex items-center justify-center gap-2 px-3 py-2 bg-white hover:bg-emerald-50 border border-dashed border-slate-300 hover:border-emerald-400 rounded-xl cursor-pointer transition text-xs font-semibold text-slate-600 hover:text-emerald-700">
+                                <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i>
+                                <span id="body-design-filename" class="truncate">Muat Naik Design Bawah</span>
+                                <input type="file" id="cust-body-design-input" accept="image/*" class="hidden" onchange="handleBodyBgDesignUpload(event)">
+                            </label>
+
+                            <div id="body-design-controls" class="space-y-2.5 hidden bg-white p-2.5 rounded-lg border border-slate-200/80">
+                                <!-- Kawalan Saiz (Drag Slider / Scroll) -->
+                                <div>
+                                    <div class="flex justify-between items-center text-[10px] font-semibold text-slate-600 mb-0.5">
+                                        <span>Saiz / Zum (Drag &amp; Scroll): <strong id="lbl-body-scale" class="text-emerald-600">100%</strong></span>
+                                        <button type="button" onclick="resetBgDesignTransform('body')" class="text-[10px] text-slate-400 hover:text-emerald-600 underline">Reset</button>
+                                    </div>
+                                    <input type="range" id="cust-body-scale" min="20" max="250" value="100" oninput="onBgDesignScaleSlider('body')" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                                </div>
+
+                                <label class="flex items-center gap-2 text-[10px] font-semibold text-emerald-700 bg-emerald-50/70 px-2 py-1.5 rounded border border-emerald-100 cursor-pointer select-none">
+                                    <input type="checkbox" id="cust-body-drag-mode" onchange="renderBulletinPreview()" class="w-3.5 h-3.5 rounded text-emerald-600 cursor-pointer">
+                                    <span>Aktifkan Drag &amp; Scroll terus pada Bawah</span>
+                                </label>
+
+                                <div>
+                                    <div class="flex justify-between text-[10px] font-semibold text-slate-500 mb-0.5">
+                                        <span>Kelegapan Bawah</span>
+                                        <span id="lbl-body-opacity">25%</span>
+                                    </div>
+                                    <input type="range" id="cust-body-opacity" min="5" max="100" value="25" oninput="renderBulletinPreview()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Mod Saiz</label>
+                                        <select id="cust-body-bg-size" onchange="renderBulletinPreview()" class="w-full px-1.5 py-1 rounded border border-slate-200 text-[10px] bg-slate-50">
+                                            <option value="custom" selected="">Skala Zum</option>
+                                            <option value="cover">Penuh (Cover)</option>
+                                            <option value="contain">Muat (Contain)</option>
+                                            <option value="repeat">Corak Ulang</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Posisi</label>
+                                        <select id="cust-body-bg-position" onchange="onBgDesignPresetPosChange('body')" class="w-full px-1.5 py-1 rounded border border-slate-200 text-[10px] bg-slate-50">
+                                            <option value="50% 50%" selected="">Tengah</option>
+                                            <option value="50% 0%">Atas</option>
+                                            <option value="50% 100%">Bawah</option>
+                                            <option value="0% 50%">Kiri</option>
+                                            <option value="100% 50%">Kanan</option>
+                                            <option value="custom">Tersuai (Seret)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Adunan</label>
+                                        <select id="cust-body-bg-blend" onchange="renderBulletinPreview()" class="w-full px-1.5 py-1 rounded border border-slate-200 text-[10px] bg-slate-50">
+                                            <option value="normal">Biasa</option>
+                                            <option value="multiply">Multiply</option>
+                                            <option value="overlay">Overlay</option>
+                                            <option value="soft-light">Soft Light</option>
+                                            <option value="screen">Screen</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Lajur 2: Tipografi, Susun Atur & Saiz -->
-                    <div class="space-y-3.5 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                            <i class="fa-solid fa-font text-indigo-500"></i> Tipografi &amp; Susun Atur
+                    <!-- KOLUM 2: TIPOGRAFI & SUSUN ATUR -->
+                    <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 space-y-3.5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-font"></i> Tipografi &amp; Susun Atur
                         </h4>
 
-                        <!-- Pratetap Platform Media Sosial & Orientasi Halaman -->
-                        <div class="space-y-2.5 bg-white p-3 rounded-lg border border-indigo-100">
+                        <!-- Pratetap Media Sosial & Orientasi -->
+                        <div class="bg-white p-2.5 rounded-xl border border-indigo-100 space-y-2.5">
                             <div>
-                                <label class="block text-[11px] font-semibold text-indigo-700 mb-1">
-                                    <i class="fa-solid fa-share-nodes mr-1"></i> Pratetap Media Sosial / Saiz
+                                <label class="block text-[11px] font-bold text-indigo-700 mb-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-share-nodes text-indigo-500"></i> Pratetap Media Sosial / Saiz
                                 </label>
-                                <select id="cust-social-preset" onchange="applySocialLayoutPreset()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
-                                    <option value="standard">Dokumen Standard (A4 / Web)</option>
-                                    <option value="ig-post">Instagram Post (Segi Empat 1:1)</option>
-                                    <option value="ig-portrait">Instagram Feed (Potrait 4:5)</option>
+                                <select id="cust-social-preset" onchange="applySocialLayoutPreset()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 font-semibold text-slate-700">
+                                    <option value="standard" selected="">Dokumen / PDF Standard</option>
+                                    <option value="ig-post">Instagram Post (1:1 Segi Empat)</option>
+                                    <option value="ig-portrait">Instagram Feed / Portrait (4:5)</option>
                                     <option value="tiktok-story">TikTok / IG Story / Reels (9:16)</option>
-                                    <option value="fb-post">Facebook / LinkedIn Post (1.91:1)</option>
-                                    <option value="x-post">X (Twitter) Post / Banner (16:9)</option>
-                                    <option value="yt-community">YouTube Community / Poster (4:3)</option>
+                                    <option value="fb-post">Facebook Post / Perkongsian (16:9)</option>
+                                    <option value="x-post">X (Twitter) / LinkedIn Banner</option>
+                                    <option value="yt-community">YouTube Community (4:3)</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">
-                                    <i class="fa-solid fa-crop-simple mr-1"></i> Bentuk Page
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-crop-simple text-slate-500"></i> Bentuk Page (Orientasi)
                                 </label>
-                                <select id="cust-page-orientation" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
-                                    <option value="portrait">Potrait (Menegak)</option>
+                                <select id="cust-page-orientation" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 font-semibold text-slate-700">
+                                    <option value="portrait" selected="">Portrait (Menegak)</option>
                                     <option value="landscape">Landscape (Melintang)</option>
                                 </select>
                             </div>
@@ -717,176 +751,167 @@
 
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gandingan Gaya Fon</label>
-                            <select id="cust-font-style" onchange="renderBulletinPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700">
-                                <option value="editorial">Klasik Editorial (Playfair + Inter)</option>
-                                <option value="modern">Moden Korporat (Inter Bersih)</option>
-                                <option value="classic">Akademik / Rasmi (Serif Penuh)</option>
-                                <option value="arial">Arial (Klasik Korporat)</option>
-                                <option value="calibri">Calibri (Dokumen Pejabat)</option>
-                                <option value="times">Times New Roman (Rasmi Tradisional)</option>
-                                <option value="aptos">Aptos (Moden Microsoft)</option>
+                            <select id="cust-font-style" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white font-medium">
+                                <option value="editorial">Klasik Editorial (Serif + Sans)</option>
+                                <option value="modern">Moden Korporat (Inter Sans)</option>
+                                <option value="classic">Sastera Rasmi (Playfair Serif)</option>
+                                <option value="arial">Arial (Sans-Serif Standard)</option>
+                                <option value="calibri">Calibri (Dokumen Pejabat Moden)</option>
+                                <option value="times">Times New Roman (Rasmi / Akademik)</option>
+                                <option value="aptos">Aptos (Tipografi Moden Terkini)</option>
                             </select>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jajaran Banner</label>
-                                <select id="cust-banner-align" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700">
+                                <select id="cust-banner-align" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
                                     <option value="left">Kiri (Standard)</option>
-                                    <option value="center">Tengah (Majalah)</option>
+                                    <option value="center">Tengah (Center)</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">Susunan Kolum</label>
-                                <select id="cust-grid-cols" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700">
+                                <select id="cust-grid-cols" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
                                     <option value="2">2 Kolum (Grid)</option>
                                     <option value="1">1 Kolum (Penuh)</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">Saiz Teks Isi</label>
-                                <select id="cust-text-size" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700">
+                                <select id="cust-text-size" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
                                     <option value="sm">Kecil (Padat)</option>
-                                    <option value="base" selected="">Sederhana (Normal)</option>
+                                    <option value="base" selected="">Sederhana</option>
                                     <option value="lg">Besar (Jelas)</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bucu Gambar &amp; Kad</label>
-                                <select id="cust-border-radius" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700">
+                                <select id="cust-border-radius" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
                                     <option value="0px">Tajam (0px)</option>
                                     <option value="8px">Sederhana (8px)</option>
-                                    <option value="14px" selected="">Membulat (14px)</option>
+                                    <option value="14px" selected="">Bulat (14px)</option>
+                                    <option value="24px">Ekstra Bulat (24px)</option>
                                 </select>
                             </div>
                         </div>
 
+                        <!-- Slogan / Sub-tajuk Banner -->
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Slogan / Keterangan Banner</label>
-                            <input type="text" id="cust-banner-subtitle" value="Sorotan rasmi pelaksanaan aktiviti, inisiatif strategik dan pencapaian program sepanjang tempoh laporan." oninput="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700">
+                            <input type="text" id="cust-banner-subtitle" value="Sorotan rasmi pelaksanaan aktiviti, inisiatif strategik dan pencapaian program sepanjang tempoh laporan." oninput="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
                         </div>
                     </div>
 
-                    <!-- Lajur 3: Kawalan Elemen & Kandungan -->
-                    <div class="space-y-3 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 flex flex-col justify-between">
-                        <div class="space-y-2.5">
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                                <i class="fa-solid fa-eye text-indigo-500"></i> Kawalan Elemen Paparan
-                            </h4>
+                    <!-- KOLUM 3: KAWALAN ELEMEN PAPARAN -->
+                    <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-eye"></i> Kawalan Elemen Paparan
+                        </h4>
 
-                            <!-- Muat Naik Logo Jabatan (Atas Kiri Masthead) -->
-                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <label class="block text-[11px] font-semibold text-slate-700">
-                                        <i class="fa-solid fa-shield-halved text-indigo-500 mr-1"></i> Logo Jabatan (Atas Kiri)
-                                    </label>
-                                    <button type="button" id="remove-org-logo-btn" onclick="removeOrgLogo()" class="hidden text-[10px] font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
-                                        Buang Logo
-                                    </button>
-                                </div>
-                                <div class="flex items-center gap-2.5">
-                                    <div id="org-logo-mini-preview-wrap" class="hidden w-10 h-10 rounded-lg border border-slate-200 bg-slate-50 p-1 flex items-center justify-center flex-shrink-0">
-                                        <img id="org-logo-mini-preview" src="" alt="Logo" class="max-w-full max-h-full object-contain">
-                                    </div>
-                                    <label class="flex-grow flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50/70 hover:border-indigo-400 hover:bg-indigo-50/40 text-[11px] font-medium text-slate-600 cursor-pointer transition min-w-0">
-                                        <i class="fa-solid fa-upload text-indigo-500 flex-shrink-0"></i>
-                                        <span id="org-logo-filename" class="truncate">Muat Naik Logo (PNG/JPG)</span>
-                                        <input type="file" id="cust-org-logo-input" accept="image/*" class="hidden" onchange="handleOrgLogoUpload(event)">
-                                    </label>
-                                </div>
-                                <!-- Pelaras Saiz Logo (Kekal Ratio Terkawal) -->
-                                <div id="org-logo-size-control" class="hidden pt-1.5 border-t border-slate-100">
-                                    <div class="flex justify-between items-center mb-1">
-                                        <label for="cust-org-logo-size" class="text-[11px] font-semibold text-slate-600">Saiz Logo (Ratio Terkawal)</label>
-                                        <span id="lbl-org-logo-size" class="text-[11px] font-mono font-semibold text-indigo-600">64px</span>
-                                    </div>
-                                    <input type="range" id="cust-org-logo-size" min="36" max="140" value="64" oninput="renderBulletinPreview()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
-                                </div>
+                        <!-- Muat Naik Logo Jabatan (Atas Kiri) -->
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved text-indigo-500"></i> Logo Jabatan (Atas Kiri)
+                                </label>
+                                <button type="button" id="remove-org-logo-btn" onclick="removeOrgLogo()" class="text-[11px] font-semibold text-rose-600 hover:text-rose-700 hidden">
+                                    <i class="fa-solid fa-trash-can"></i> Buang
+                                </button>
                             </div>
-
-                            <!-- Kawalan Paparan Tajuk Masthead -->
-                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1.5">
-                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Paparan Tajuk Kepala</span>
-                                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                    <input type="checkbox" id="cust-show-org-name" checked="" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                    <span>Papar Teks Organisasi</span>
-                                </label>
-                                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                    <input type="checkbox" id="cust-show-edition-meta" checked="" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                    <span>Papar Label Edisi &amp; Tarikh</span>
-                                </label>
-                                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                    <input type="checkbox" id="cust-show-main-title" checked="" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                    <span>Papar Tajuk Utama e-Buletin</span>
-                                </label>
+                            <label class="flex items-center justify-center gap-2 px-3 py-1.5 bg-slate-50 hover:bg-indigo-50 border border-dashed border-slate-300 hover:border-indigo-400 rounded-lg cursor-pointer transition text-xs font-semibold text-slate-600 hover:text-indigo-600">
+                                <i class="fa-solid fa-upload text-indigo-500"></i>
+                                <span id="org-logo-filename" class="truncate">Muat Naik Logo (PNG/JPG)</span>
+                                <input type="file" id="cust-org-logo-input" accept="image/*" class="hidden" onchange="handleOrgLogoUpload(event)">
+                            </label>
+                            <div id="org-logo-mini-preview-wrap" class="hidden flex items-center justify-center bg-slate-100 rounded-lg p-2 border border-slate-200/80">
+                                <img id="org-logo-mini-preview" src="" alt="Pratonton Logo" class="h-10 w-auto object-contain">
                             </div>
-
-                            <!-- Kawalan Sorotan Utama -->
-                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 space-y-2">
-                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                                    <input type="checkbox" id="cust-show-featured" checked="" onchange="toggleFeaturedSelectState(); renderBulletinPreview();" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                    <span>Papar Sorotan Utama (Artikel Besar)</span>
-                                </label>
-                                <div id="featured-select-wrapper">
-                                    <label for="cust-featured-select" class="block text-[10px] font-semibold text-slate-500 mb-1">Pilih Program Sorotan Utama:</label>
-                                    <select id="cust-featured-select" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                                        <option value="AUTO">Automatik (Program Terkini)</option>
-                                    </select>
+                            <!-- Pelaras Saiz Logo Terkawal -->
+                            <div id="org-logo-size-control" class="hidden pt-1">
+                                <div class="flex justify-between text-[10px] font-semibold text-slate-500 mb-0.5">
+                                    <span>Ketinggian Logo</span>
+                                    <span id="lbl-org-logo-size">64px</span>
                                 </div>
+                                <input type="range" id="cust-org-logo-size" min="36" max="110" value="64" oninput="renderBulletinPreview()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
                             </div>
+                        </div>
 
-                            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="cust-show-unit" checked="" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                <span>Papar Lencana Unit</span>
+                        <!-- Pilihan Paparan Teks Organisasi, Edisi & Tajuk Utama Secara Berasingan -->
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-2">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Paparan Tajuk Kepala</span>
+                            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="cust-show-org-name" checked="" onchange="renderBulletinPreview()" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
+                                <span>Papar Teks Organisasi (Atas Kanan)</span>
                             </label>
-
-                            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="cust-show-duration" checked="" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                <span>Papar Tempoh Program (Hari)</span>
+                            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="cust-show-edition-meta" checked="" onchange="renderBulletinPreview()" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
+                                <span>Papar Label Edisi &amp; Tarikh</span>
                             </label>
-
-                            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="cust-show-placeholder-img" checked="" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                <span>Papar Ruang Ikon Jika Tiada Gambar</span>
-                            </label>
-
-                            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="cust-show-footer" checked="" onchange="renderBulletinPreview()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                <span>Papar Bahagian Footer Bawah</span>
+                            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="cust-show-main-title" checked="" onchange="renderBulletinPreview()" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
+                                <span>Papar Tajuk Utama e-Buletin</span>
                             </label>
                         </div>
 
-                        <div class="pt-2 border-t border-slate-200/80">
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Teks Footer Kanan</label>
-                            <input type="text" id="cust-footer-note" value="Dijana secara automatik oleh Sistem Penjana e-Buletin" oninput="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700">
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="cust-show-featured" checked="" onchange="toggleFeaturedSelectState(); renderBulletinPreview()" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
+                                <span>Papar Sorotan Utama (Artikel Besar)</span>
+                            </label>
+
+                            <!-- Pemilih Program Khusus Untuk Sorotan Utama -->
+                            <div id="featured-select-wrapper" class="pl-6">
+                                <label for="cust-featured-select" class="block text-[10px] font-semibold text-slate-500 mb-1">Pilih Program Sorotan Utama:</label>
+                                <select id="cust-featured-select" onchange="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white font-medium text-slate-700">
+                                    <option value="AUTO">Automatik (Program Terkini)</option>
+                                </select>
+                            </div>
+
+                            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="cust-show-unit" checked="" onchange="renderBulletinPreview()" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
+                                <span>Papar Lencana Unit Penganjur</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="cust-show-duration" checked="" onchange="renderBulletinPreview()" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
+                                <span>Papar Tempoh Hari Pelaksanaan</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="cust-show-placeholder-img" checked="" onchange="renderBulletinPreview()" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
+                                <span>Papar Kotak Ikon Jika Tiada Gambar</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="cust-show-footer" checked="" onchange="renderBulletinPreview()" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
+                                <span>Papar Footer / Nota Kaki</span>
+                            </label>
+                        </div>
+
+                        <div class="pt-1">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Teks Nota Kaki (Footer)</label>
+                            <input type="text" id="cust-footer-note" value="Dijana secara automatik oleh Sistem Penjana e-Buletin" oninput="renderBulletinPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
                         </div>
                     </div>
 
                 </div>
             </div>
 
-            <!-- Kanvas Dokumen e-Buletin -->
-            <div id="bulletin-preview-wrapper" class="flex justify-center overflow-x-auto py-2">
-                <div id="bulletin-printable" class="w-full max-w-4xl flex flex-col gap-8 transition-all duration-300" style="max-width: 896px;">
-                    <article class="bulletin-page bg-white w-full shadow-xl border border-slate-200 rounded-none sm:rounded-xl overflow-hidden">
-                        <div class="py-16 px-8 text-center text-slate-400">
-                            <i class="fa-regular fa-newspaper text-4xl mb-3 text-slate-300"></i>
-                            <p class="text-base font-semibold text-slate-600">Tiada program dipilih untuk paparan e-Buletin</p>
-                            <p class="text-xs mt-1">Sila ke Tab 2 dan tandakan sekurang-kurangnya satu program.</p>
-                        </div>
-                    </article>
-                </div>
+            <!-- Kertas e-Buletin (Kawasan Cetakan & Eksport) -->
+            <div class="flex justify-center">
+                <div id="bulletin-printable" class="w-full max-w-4xl flex flex-col gap-8 transition-all duration-300" style="max-width: 896px; position: relative;"></div>
             </div>
 
         </section>
 
     </main>
 
+    <!-- ========================================== -->
+    <!-- LOGIK JAVASCRIPT                           -->
+    <!-- ========================================== -->
     <script>
-        // --- PEMBOLEH UBAH GLOBAL & KONFIGURASI ---
+        // Keadaan Aplikasi (State) - Kosong setiap kali halaman dimuat semula (refresh)
         const STORAGE_KEY = "ebuletin_programs_data_v1";
         let programs = [];
         let selectedIds = new Set();
@@ -904,84 +929,65 @@
             "Julai", "Ogos", "September", "Oktober", "November", "Disember"
         ];
 
-        // --- INISIALISASI APLIKASI (KOSONGKAN SEMUA DATA BILA REFRESH) ---
-        window.addEventListener('DOMContentLoaded', () => {
-            clearAllSessionDataOnRefresh();
-            resetForm();
-            updateUI();
-            populateFeaturedProgramDropdown();
-            renderBulletinPreview();
-            switchTab('tab1');
-        });
+        // Inisialisasi apabila halaman dimuatkan (sentiasa reset semua maklumat & mula di Tab 1)
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem("ebuletin_last_gsheet_url");
+            } catch (e) {}
 
-        function clearAllSessionDataOnRefresh() {
             programs = [];
-            selectedIds.clear();
+            selectedIds = new Set();
             currentUploadedImageBase64 = "";
             bulletinBannerBgDesignDataUrl = "";
             bulletinBodyBgDesignDataUrl = "";
             bulletinOrgLogoDataUrl = "";
-            bgDesignTransform = {
-                banner: { scale: 100, posX: 50, posY: 50 },
-                body: { scale: 100, posX: 50, posY: 50 }
-            };
-            try {
-                localStorage.removeItem(STORAGE_KEY);
-                localStorage.removeItem(GSHEET_URL_STORAGE_KEY);
-            } catch (e) {
-                console.error("Ralat mengosongkan simpanan sementara:", e);
-            }
 
-            // Kosongkan input tajuk & pautan Google Sheet
-            const mainTitleEl = document.getElementById('bulletin-main-title');
-            const orgNameEl = document.getElementById('bulletin-org-name');
-            const editionEl = document.getElementById('bulletin-edition');
-            const gsheetInputEl = document.getElementById('gsheet-url-input');
-            if (mainTitleEl) mainTitleEl.value = "";
-            if (orgNameEl) orgNameEl.value = "";
-            if (editionEl) editionEl.value = "";
-            if (gsheetInputEl) gsheetInputEl.value = "";
+            const formEl = document.getElementById("program-form");
+            if (formEl) formEl.reset();
+            const editIdEl = document.getElementById("edit-id");
+            if (editIdEl) editIdEl.value = "";
+            const tempohEl = document.getElementById("tempoh-program");
+            if (tempohEl) tempohEl.value = "1";
 
-            updateRecordCounter();
-        }
+            ['bulletin-main-title', 'bulletin-org-name', 'bulletin-edition', 'gsheet-url-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
 
-        function setDefaultDates() {
-            const today = new Date().toISOString().split('T')[0];
-            const tMulaEl = document.getElementById('tarikh-mula');
-            const tTamatEl = document.getElementById('tarikh-tamat');
-            if (tMulaEl && !tMulaEl.value) tMulaEl.value = today;
-            if (tTamatEl && !tTamatEl.value) tTamatEl.value = today;
-            calculateDuration();
-        }
+            switchTab('tab1');
+            updateUI();
+            setupDragAndDrop();
+        });
 
         // --- NAVIGASI TAB ---
         function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(sec => {
-                sec.classList.add('hidden');
-                sec.classList.remove('block');
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
             });
+
+            const activeContent = document.getElementById(tabId);
+            if (activeContent) {
+                activeContent.classList.remove('hidden');
+                activeContent.classList.add('block');
+            }
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('active', 'border-indigo-600', 'text-indigo-600', 'bg-indigo-50/50', 'font-semibold');
                 btn.classList.add('border-transparent', 'text-slate-500', 'font-medium');
-                const badge = btn.querySelector('span');
+                const badge = btn.querySelector('span:first-child');
                 if (badge) {
                     badge.classList.remove('bg-indigo-600', 'text-white');
                     badge.classList.add('bg-slate-200', 'text-slate-600');
                 }
             });
 
-            const activeSec = document.getElementById(tabId);
-            if (activeSec) {
-                activeSec.classList.remove('hidden');
-                activeSec.classList.add('block');
-            }
-
             const activeBtn = document.getElementById('btn-' + tabId);
             if (activeBtn) {
                 activeBtn.classList.add('active', 'border-indigo-600', 'text-indigo-600', 'bg-indigo-50/50', 'font-semibold');
                 activeBtn.classList.remove('border-transparent', 'text-slate-500', 'font-medium');
-                const activeBadge = activeBtn.querySelector('span');
+                const activeBadge = activeBtn.querySelector('span:first-child');
                 if (activeBadge) {
                     activeBadge.classList.remove('bg-slate-200', 'text-slate-600');
                     activeBadge.classList.add('bg-indigo-600', 'text-white');
@@ -997,145 +1003,67 @@
             }
         }
 
-        // --- PENGURUSAN LOCALSTORAGE (SIMPANAN SEMENTARA) ---
-        function saveToLocalStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(programs));
-                updateRecordCounter();
-            } catch (e) {
-                console.error("Gagal menyimpan ke localStorage:", e);
-                showToast("Amaran: Ruang simpanan sementara pelayar hampir penuh. Sila eksport ke CSV.", "error");
-            }
-        }
-
-        function loadFromLocalStorage() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    programs = JSON.parse(saved);
-                    programs.forEach(p => selectedIds.add(p.id));
-                }
-            } catch (e) {
-                console.error("Ralat memuatkan data:", e);
-                programs = [];
-            }
-            updateRecordCounter();
-        }
-
-        function updateRecordCounter() {
-            const counter = document.getElementById('record-counter');
-            if (counter) {
-                counter.textContent = `${programs.length} Rekod Disimpan`;
-            }
-        }
-
-        function requestClearAll() {
-            if (programs.length === 0) {
-                showToast("Tiada rekod untuk dipadam.", "info");
-                return;
-            }
-            showConfirm(
-                "Padam Semua Data?",
-                "Semua maklumat program sementara dalam pelayar akan dipadamkan secara kekal. Pastikan anda telah menyimpan fail CSV jika perlu.",
-                () => {
-                    programs = [];
-                    selectedIds.clear();
-                    localStorage.removeItem(STORAGE_KEY);
-                    resetForm();
-                    updateUI();
-                    populateFeaturedProgramDropdown();
-                    renderBulletinPreview();
-                    showToast("Semua data sementara telah dipadamkan.", "info");
-                }
-            );
-        }
-
-        // --- NOTIFIKASI TOAST & MODAL PENGESAHAN ---
-        function showToast(message, type = "success") {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-
-            const toast = document.createElement('div');
-            const colors = {
-                success: "bg-slate-900 text-white border-slate-700",
-                error: "bg-rose-600 text-white border-rose-500",
-                info: "bg-indigo-600 text-white border-indigo-500"
-            };
-            const icons = {
-                success: "fa-circle-check text-emerald-400",
-                error: "fa-circle-exclamation text-white",
-                info: "fa-circle-info text-indigo-200"
-            };
-
-            toast.className = `${colors[type] || colors.success} border px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-sm"></i><span>${escapeHTML(message)}</span>`;
-
-            container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-2', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        function showConfirm(title, message, onConfirm) {
-            const modal = document.getElementById('confirm-modal');
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').textContent = message;
-
-            const okBtn = document.getElementById('confirm-ok');
-            const cancelBtn = document.getElementById('confirm-cancel');
-
-            const cleanup = () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                okBtn.onclick = null;
-                cancelBtn.onclick = null;
-            };
-
-            okBtn.onclick = () => {
-                cleanup();
-                if (typeof onConfirm === 'function') onConfirm();
-            };
-            cancelBtn.onclick = cleanup;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        // --- TAB 1: BORANG, PENGIRAAN TEMPOH & GAMBAR ---
+        // --- PENGIRAAN TEMPOH AUTOMATIK ---
         function calculateDuration() {
             const mulaVal = document.getElementById('tarikh-mula').value;
             const tamatVal = document.getElementById('tarikh-tamat').value;
-            const tempohEl = document.getElementById('tempoh-program');
+            const tempohInput = document.getElementById('tempoh-program');
 
-            if (!mulaVal || !tamatVal) {
-                tempohEl.value = 1;
-                return;
-            }
-
-            const d1 = new Date(mulaVal + 'T00:00:00');
-            const d2 = new Date(tamatVal + 'T00:00:00');
-
-            if (d2 < d1) {
+            if (mulaVal && !tamatVal) {
                 document.getElementById('tarikh-tamat').value = mulaVal;
-                tempohEl.value = 1;
+                tempohInput.value = 1;
                 return;
             }
 
-            const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-            tempohEl.value = diffDays > 0 ? diffDays : 1;
+            if (mulaVal && tamatVal) {
+                const d1 = new Date(mulaVal + 'T00:00:00');
+                const d2 = new Date(tamatVal + 'T00:00:00');
+                const diffTime = d2 - d1;
+                const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+                if (diffDays < 1) {
+                    showToast("Tarikh akhir tidak boleh lebih awal daripada tarikh mula.", "error");
+                    document.getElementById('tarikh-tamat').value = mulaVal;
+                    tempohInput.value = 1;
+                } else {
+                    tempohInput.value = diffDays;
+                }
+            }
+        }
+
+        // --- MUAT NAIK & MAMPATAN GAMBAR ---
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('drop-zone');
+            if (!dropZone) return;
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evName => {
+                dropZone.addEventListener(evName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, false);
+            });
+
+            dropZone.addEventListener('dragover', () => dropZone.classList.add('border-indigo-500', 'bg-indigo-50/40'));
+            dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40'));
+            dropZone.addEventListener('drop', (e) => {
+                dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40');
+                const files = e.dataTransfer.files;
+                if (files && files[0]) {
+                    processImageFile(files[0]);
+                }
+            });
         }
 
         function handleImageUpload(event) {
             const file = event.target.files[0];
-            if (!file) return;
+            if (file) {
+                processImageFile(file);
+            }
+        }
 
+        function processImageFile(file) {
             if (!file.type.startsWith('image/')) {
-                showToast("Sila pilih fail gambar yang sah (JPG, PNG, WEBP).", "error");
+                showToast("Sila muat naik fail gambar yang sah (JPG, PNG, WEBP).", "error");
                 return;
             }
 
@@ -1144,21 +1072,13 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 800;
-                    const MAX_HEIGHT = 600;
+                    const MAX_WIDTH = 900;
                     let width = img.width;
                     let height = img.height;
 
-                    if (width > height) {
-                        if (width > MAX_WIDTH) {
-                            height *= MAX_WIDTH / width;
-                            width = MAX_WIDTH;
-                        }
-                    } else {
-                        if (height > MAX_HEIGHT) {
-                            width *= MAX_HEIGHT / height;
-                            height = MAX_HEIGHT;
-                        }
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((height * MAX_WIDTH) / width);
+                        width = MAX_WIDTH;
                     }
 
                     canvas.width = width;
@@ -1166,11 +1086,11 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
 
-                    currentUploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.72);
+                    currentUploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.78);
+
                     document.getElementById('image-preview').src = currentUploadedImageBase64;
                     document.getElementById('upload-prompt').classList.add('hidden');
                     document.getElementById('image-preview-container').classList.remove('hidden');
-                    showToast("Gambar berjaya dimuat naik & dimampatkan.");
                 };
                 img.src = e.target.result;
             };
@@ -1179,12 +1099,14 @@
 
         function removeUploadedImage() {
             currentUploadedImageBase64 = "";
-            document.getElementById('gambar-program').value = "";
+            const input = document.getElementById('gambar-program');
+            if (input) input.value = "";
             document.getElementById('image-preview').src = "";
             document.getElementById('image-preview-container').classList.add('hidden');
             document.getElementById('upload-prompt').classList.remove('hidden');
         }
 
+        // --- SIMPAN, SUNTING & PADAM REKOD ---
         function handleFormSubmit(event) {
             event.preventDefault();
 
@@ -1197,7 +1119,7 @@
             const perincian = document.getElementById('perincian-program').value.trim();
 
             if (!nama || !tarikhMula || !tarikhTamat || !perincian) {
-                showToast("Sila lengkapkan semua ruangan bertanda wajib (*).", "error");
+                showToast("Sila lengkapkan semua ruangan bertanda *.", "error");
                 return;
             }
 
@@ -1217,24 +1139,24 @@
                     showToast("Maklumat program berjaya dikemaskini!");
                 }
             } else {
-                const newProgram = {
-                    id: 'PRG-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                const newProg = {
+                    id: 'PRG-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
                     nama,
                     unit,
-                    skopKerja: "",
+                    skopKerja: '',
                     tarikhMula,
                     tarikhTamat,
-                    peratus: "",
-                    status: "",
+                    peratus: '',
+                    status: '',
                     tempoh,
-                    pautanGoogle: "",
-                    namaFail: "",
+                    pautanGoogle: '',
+                    namaFail: '',
                     perincian,
                     gambar: currentUploadedImageBase64
                 };
-                programs.unshift(newProgram);
-                selectedIds.add(newProgram.id);
-                showToast("Maklumat program baharu berjaya disimpan!");
+                programs.unshift(newProg);
+                selectedIds.add(newProg.id);
+                showToast("Program baharu berjaya disimpan!");
             }
 
             programs.sort((a, b) => new Date(b.tarikhMula) - new Date(a.tarikhMula));
@@ -1249,10 +1171,10 @@
 
             document.getElementById('edit-id').value = prog.id;
             document.getElementById('nama-program').value = prog.nama;
-            document.getElementById('unit-program').value = prog.unit || "";
+            document.getElementById('unit-program').value = prog.unit || '';
             document.getElementById('tarikh-mula').value = prog.tarikhMula;
-            document.getElementById('tarikh-tamat').value = prog.tarikhTamat || prog.tarikhMula;
-            document.getElementById('tempoh-program').value = prog.tempoh || 1;
+            document.getElementById('tarikh-tamat').value = prog.tarikhTamat;
+            document.getElementById('tempoh-program').value = prog.tempoh;
             document.getElementById('perincian-program').value = prog.perincian;
 
             if (prog.gambar) {
@@ -1265,16 +1187,16 @@
             }
 
             document.getElementById('form-heading').textContent = "Sunting Maklumat Program";
+            document.getElementById('submit-btn').innerHTML = `<i class="fa-solid fa-check"></i> <span>Kemaskini Program</span>`;
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
-            document.getElementById('submit-btn').innerHTML = `<i class="fa-solid fa-check"></i> <span>Kemaskini Rekod</span>`;
 
             switchTab('tab1');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function deleteProgram(id) {
-            showConfirm(
-                "Padam Rekod Program?",
+            showConfirmModal(
+                "Padam Rekod Program",
                 "Adakah anda pasti mahu memadam rekod program ini daripada senarai?",
                 () => {
                     programs = programs.filter(p => p.id !== id);
@@ -1292,27 +1214,108 @@
         function resetForm() {
             document.getElementById('program-form').reset();
             document.getElementById('edit-id').value = "";
+            document.getElementById('tempoh-program').value = "1";
             removeUploadedImage();
-            setDefaultDates();
+
             document.getElementById('form-heading').textContent = "Tambah Maklumat Program Baharu";
-            document.getElementById('cancel-edit-btn').classList.add('hidden');
             document.getElementById('submit-btn').innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>Simpan Maklumat Program</span>`;
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        }
+
+        function requestClearAll() {
+            if (programs.length === 0) {
+                showToast("Tiada rekod untuk dipadam.", "info");
+                return;
+            }
+            showConfirmModal(
+                "Padam Semua Data",
+                `Adakah anda pasti mahu memadam kesemua ${programs.length} rekod program?`,
+                () => {
+                    programs = [];
+                    selectedIds.clear();
+                    resetForm();
+                    saveToLocalStorage();
+                    updateUI();
+                    showToast("Semua rekod telah dipadam.", "info");
+                }
+            );
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(programs));
+            } catch (e) {
+                console.warn("Penyimpanan setempat penuh:", e);
+            }
+        }
+
+        // --- NOTIFIKASI TOAST & MODAL PENGESAHAN ---
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-rose-600' : (type === 'info' ? 'bg-slate-800' : 'bg-emerald-600');
+            const iconClass = type === 'error' ? 'fa-circle-exclamation' : (type === 'info' ? 'fa-circle-info' : 'fa-circle-check');
+
+            toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2.5 pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-sm"></i> <span>${escapeHTML(message)}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function showConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const okBtn = document.getElementById('confirm-ok');
+            const cancelBtn = document.getElementById('confirm-cancel');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            const close = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            okBtn.onclick = () => {
+                close();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+            cancelBtn.onclick = close;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         // --- PENAPIS & SENARAI REKOD TERSIMPAN (TAB 1) ---
         function getMonthKeyISO(dateStr) {
-            if (!dateStr || dateStr.length < 7) return "LAIN";
+            if (!dateStr || dateStr.length < 7) return 'LAIN';
             return dateStr.slice(0, 7);
         }
 
         function getMonthYearKey(dateStr) {
-            if (!dateStr || dateStr.length < 7) return "Tarikh Tidak Ditetapkan";
+            if (!dateStr) return 'Lain-lain';
             const parts = dateStr.split('-');
-            const mIdx = parseInt(parts[1], 10) - 1;
-            return `${NAMA_BULAN[mIdx] || parts[1]} ${parts[0]}`;
+            if (parts.length < 2) return dateStr;
+            const monthIdx = parseInt(parts[1], 10) - 1;
+            const monthName = NAMA_BULAN[monthIdx] || parts[1];
+            return `${monthName} ${parts[0]}`;
         }
 
         function populateRecentFilters() {
+            const counter = document.getElementById('record-counter');
+            if (counter) counter.textContent = `${programs.length} Rekod Disimpan`;
+
             const unitSelect = document.getElementById('recent-unit-filter');
             if (!unitSelect) return;
 
@@ -1323,11 +1326,11 @@
                 unitCounts[u] = (unitCounts[u] || 0) + 1;
             });
 
-            let unitHTML = `<option value="ALL">Semua Unit (${programs.length})</option>`;
+            let html = `<option value="ALL">Semua Unit (${programs.length})</option>`;
             Object.keys(unitCounts).sort().forEach(u => {
-                unitHTML += `<option value="${escapeHTML(u)}">${escapeHTML(u)} (${unitCounts[u]})</option>`;
+                html += `<option value="${escapeHTML(u)}">${escapeHTML(u)} (${unitCounts[u]})</option>`;
             });
-            unitSelect.innerHTML = unitHTML;
+            unitSelect.innerHTML = html;
 
             if (Array.from(unitSelect.options).some(o => o.value === prevUnit)) {
                 unitSelect.value = prevUnit;
@@ -1356,12 +1359,12 @@
                 monthCounts[mKey] = (monthCounts[mKey] || 0) + 1;
             });
 
-            let monthHTML = `<option value="ALL">Semua Bulan (${filteredByUnit.length})</option>`;
+            let html = `<option value="ALL">Semua Bulan (${filteredByUnit.length})</option>`;
             Object.keys(monthCounts).sort().reverse().forEach(mKey => {
                 const label = mKey === 'LAIN' ? 'Lain-lain' : getMonthYearKey(mKey + '-01');
-                monthHTML += `<option value="${mKey}">${label} (${monthCounts[mKey]})</option>`;
+                html += `<option value="${mKey}">${label} (${monthCounts[mKey]})</option>`;
             });
-            monthSelect.innerHTML = monthHTML;
+            monthSelect.innerHTML = html;
 
             if (Array.from(monthSelect.options).some(o => o.value === prevMonth)) {
                 monthSelect.value = prevMonth;
@@ -1377,7 +1380,7 @@
 
         function renderRecentList() {
             const container = document.getElementById('recent-list-container');
-            const summaryEl = document.getElementById('recent-filter-summary');
+            const summary = document.getElementById('recent-filter-summary');
             if (!container) return;
 
             const unitVal = document.getElementById('recent-unit-filter')?.value || 'ALL';
@@ -1391,16 +1394,16 @@
                 return matchUnit && matchMonth;
             });
 
-            if (summaryEl) {
-                summaryEl.textContent = `Memaparkan ${filtered.length} daripada ${programs.length} rekod`;
+            if (summary) {
+                summary.textContent = `Memaparkan ${filtered.length} daripada ${programs.length} rekod`;
             }
 
             if (programs.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-12 px-4 border-2 border-dashed border-slate-200 rounded-2xl">
+                    <div class="text-center py-12 px-4 border-2 border-dashed border-slate-200 rounded-xl my-auto">
                         <i class="fa-regular fa-folder-open text-3xl text-slate-300 mb-2"></i>
-                        <p class="text-sm font-medium text-slate-500">Tiada rekod program disimpan lagi.</p>
-                        <p class="text-xs text-slate-400 mt-1">Isi borang di sebelah kiri atau klik "+ Isi Data Contoh".</p>
+                        <p class="text-xs font-medium text-slate-500">Tiada rekod program disimpan lagi.</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Isi borang di sebelah atau tarik data CSV / Google Sheet.</p>
                     </div>
                 `;
                 return;
@@ -1408,39 +1411,33 @@
 
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-10 px-4 border border-slate-200 rounded-2xl bg-slate-50/50">
-                        <p class="text-sm font-medium text-slate-600">Tiada rekod sepadan dengan tapisan ini.</p>
-                        <button type="button" onclick="document.getElementById('recent-unit-filter').value='ALL'; onRecentUnitChange();" class="mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
-                            Set Semula Penapis
-                        </button>
+                    <div class="text-center py-10 px-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <p class="text-xs font-medium text-slate-500">Tiada rekod sepadan dengan tapisan dipilih.</p>
                     </div>
                 `;
                 return;
             }
 
             container.innerHTML = filtered.map(prog => `
-                <div class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/50 hover:bg-white transition flex gap-3 items-start group">
+                <div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-white hover:shadow-sm transition flex items-start gap-3">
                     ${prog.gambar
-                        ? `<img src="${prog.gambar}" alt="Gambar" class="w-16 h-16 rounded-lg object-cover flex-shrink-0 border border-slate-200">`
-                        : `<div class="w-16 h-16 rounded-lg bg-indigo-50 text-indigo-400 flex items-center justify-center flex-shrink-0 border border-indigo-100"><i class="fa-regular fa-calendar-check text-xl"></i></div>`
+                        ? `<img src="${prog.gambar}" alt="${escapeHTML(prog.nama)}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 flex-shrink-0">`
+                        : `<div class="w-12 h-12 rounded-lg bg-indigo-50 text-indigo-400 flex items-center justify-center flex-shrink-0"><i class="fa-regular fa-calendar-check"></i></div>`
                     }
                     <div class="flex-grow min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h4 class="text-sm font-bold text-slate-800 truncate" title="${escapeHTML(prog.nama)}">${escapeHTML(prog.nama)}</h4>
+                        <h4 class="text-xs font-bold text-slate-800 line-clamp-1">${escapeHTML(prog.nama)}</h4>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+                            ${prog.unit ? `<span class="bg-slate-200/70 text-slate-700 px-1.5 py-0.5 rounded font-medium">${escapeHTML(prog.unit)}</span>` : ''}
+                            <span>${formatDateRangeMalay(prog.tarikhMula, prog.tarikhTamat)}</span>
                         </div>
-                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 mt-1">
-                            ${prog.unit ? `<span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-0.5 rounded font-semibold">${escapeHTML(prog.unit)}</span>` : ''}
-                            <span><i class="fa-regular fa-calendar mr-1 text-indigo-500"></i>${formatDateRangeMalay(prog.tarikhMula, prog.tarikhTamat)}</span>
-                            <span class="bg-slate-200/70 text-slate-700 px-1.5 py-0.5 rounded font-medium">${prog.tempoh} Hari</span>
-                        </div>
-                        <p class="text-xs text-slate-500 line-clamp-1 mt-1.5">${escapeHTML(prog.perincian)}</p>
+                        <p class="text-[11px] text-slate-500 mt-1 line-clamp-1">${escapeHTML(prog.perincian)}</p>
                     </div>
-                    <div class="flex flex-col gap-1 opacity-80 group-hover:opacity-100">
-                        <button onclick="editProgram('${prog.id}')" title="Sunting" class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition">
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                        <button type="button" onclick="editProgram('${prog.id}')" title="Sunting" class="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition">
                             <i class="fa-solid fa-pen-to-square text-xs"></i>
                         </button>
-                        <button onclick="deleteProgram('${prog.id}')" title="Padam" class="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
-                            <i class="fa-solid fa-trash text-xs"></i>
+                        <button type="button" onclick="deleteProgram('${prog.id}')" title="Padam" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
                         </button>
                     </div>
                 </div>
@@ -1694,6 +1691,67 @@
                     bg1: '#09090b', bg2: '#1e293b', grad: true, bannerText: '#f8fafc',
                     paper: '#0f172a', card: '#1e293b', accent: '#818cf8',
                     heading: '#f8fafc', body: '#cbd5e1'
+                },
+                // 12 Palet Tambahan Mengikut Gambar
+                powerful: {
+                    bg1: '#171717', bg2: '#007796', grad: true, bannerText: '#fef3d6',
+                    paper: '#fffdf7', card: '#fef6e0', accent: '#e01e1e',
+                    heading: '#171717', body: '#27272a'
+                },
+                popular: {
+                    bg1: '#023e58', bg2: '#009688', grad: true, bannerText: '#ffffff',
+                    paper: '#ffffff', card: '#f0fbf8', accent: '#f77f00',
+                    heading: '#023e58', body: '#2c3e50'
+                },
+                cool: {
+                    bg1: '#1a5276', bg2: '#3276a6', grad: true, bannerText: '#ffffff',
+                    paper: '#f7fbff', card: '#e3f1fc', accent: '#2980b9',
+                    heading: '#154360', body: '#2c3e50'
+                },
+                futuristic: {
+                    bg1: '#3a0ca3', bg2: '#7209b7', grad: true, bannerText: '#7bf6d9',
+                    paper: '#f8f9ff', card: '#eef5ff', accent: '#f72585',
+                    heading: '#240046', body: '#2b2d42'
+                },
+                vintage: {
+                    bg1: '#0d2c40', bg2: '#2d465e', grad: true, bannerText: '#eae6c9',
+                    paper: '#faf8ef', card: '#f3efd9', accent: '#c84b31',
+                    heading: '#18181a', body: '#2d3748'
+                },
+                natural: {
+                    bg1: '#8c735b', bg2: '#a4a696', grad: true, bannerText: '#f9f5f0',
+                    paper: '#fbf8f5', card: '#efe7de', accent: '#8c735b',
+                    heading: '#4a3c31', body: '#5c5346'
+                },
+                exclusive: {
+                    bg1: '#0b0e17', bg2: '#4a1c2a', grad: true, bannerText: '#f3ece7',
+                    paper: '#faf7f5', card: '#f0e9e4', accent: '#4a1c2a',
+                    heading: '#0e292d', body: '#3d312c'
+                },
+                soft: {
+                    bg1: '#d9c8ec', bg2: '#cbe4f9', grad: true, bannerText: '#3b3347',
+                    paper: '#fffdf9', card: '#f7f1ee', accent: '#c08497',
+                    heading: '#3b3347', body: '#524b5c'
+                },
+                warm: {
+                    bg1: '#96785e', bg2: '#d48c55', grad: true, bannerText: '#fff9e6',
+                    paper: '#fffdf7', card: '#f7eec8', accent: '#c9783e',
+                    heading: '#5c4632', body: '#4a473e'
+                },
+                darkPalette: {
+                    bg1: '#161618', bg2: '#404559', grad: true, bannerText: '#e5e0dc',
+                    paper: '#232428', card: '#343242', accent: '#8e84ad',
+                    heading: '#f3efec', body: '#c7c1bd'
+                },
+                traditional: {
+                    bg1: '#42210b', bg2: '#636139', grad: true, bannerText: '#e6ca8a',
+                    paper: '#fcf8ef', card: '#f5ebd6', accent: '#9e1b08',
+                    heading: '#42210b', body: '#3d3324'
+                },
+                romantic: {
+                    bg1: '#e89ca8', bg2: '#d4bccb', grad: true, bannerText: '#ffffff',
+                    paper: '#fcf7f2', card: '#f9e4e6', accent: '#c96b7b',
+                    heading: '#5e343d', body: '#544347'
                 }
             };
 
